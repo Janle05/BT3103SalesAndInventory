@@ -62,6 +62,11 @@
     <Build Include="Products.sql" />
     <Build Include="Suppliers.sql" />
     <Build Include="Categories.sql" />
+    <Build Include="Payments.sql" />
+    <Build Include="Sales.sql" />
+    <Build Include="SaleItems.sql" />
+    <Build Include="ProductPriceTiers.sql" />
+    <Build Include="StockMovements.sql" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="Script.PostDeployment1.sql" />
