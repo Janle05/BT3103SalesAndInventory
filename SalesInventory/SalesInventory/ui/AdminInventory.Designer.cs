@@ -241,7 +241,7 @@
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(270, 90);
             btnAdd.TabIndex = 33;
-            btnAdd.Text = "ADD";
+            btnAdd.Text = " UPDATE STOCK";
             btnAdd.UseVisualStyleBackColor = false;
             // 
             // btnUpdate

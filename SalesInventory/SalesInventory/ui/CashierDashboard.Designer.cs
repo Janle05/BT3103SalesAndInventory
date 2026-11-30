@@ -34,7 +34,7 @@
             btnMySales = new Button();
             pictureBox4 = new PictureBox();
             btnNewSale = new Button();
-            label4 = new Label();
+            lblWelcome = new Label();
             label2 = new Label();
             label1 = new Label();
             label3 = new Label();
@@ -55,6 +55,7 @@
             label7 = new Label();
             lblItemCount = new Label();
             btnCheckout = new Button();
+            lblRole = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -122,16 +123,16 @@
             btnNewSale.Text = "New Sale";
             btnNewSale.UseVisualStyleBackColor = true;
             // 
-            // label4
+            // lblWelcome
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Monotype Corsiva", 15F, FontStyle.Bold | FontStyle.Italic);
-            label4.ForeColor = Color.MidnightBlue;
-            label4.Location = new Point(559, 35);
-            label4.Name = "label4";
-            label4.Size = new Size(204, 37);
-            label4.TabIndex = 9;
-            label4.Text = "Hello, Welcome!";
+            lblWelcome.AutoSize = true;
+            lblWelcome.Font = new Font("Monotype Corsiva", 15F, FontStyle.Bold | FontStyle.Italic);
+            lblWelcome.ForeColor = Color.MidnightBlue;
+            lblWelcome.Location = new Point(559, 35);
+            lblWelcome.Name = "lblWelcome";
+            lblWelcome.Size = new Size(204, 37);
+            lblWelcome.TabIndex = 9;
+            lblWelcome.Text = "Hello, Welcome!";
             // 
             // label2
             // 
@@ -153,7 +154,6 @@
             label1.Size = new Size(349, 45);
             label1.TabIndex = 18;
             label1.Text = "POINT OF SALES";
-         
             // 
             // label3
             // 
@@ -315,15 +315,15 @@
             // 
             // lblTotal
             // 
-            lblTotal.AutoSize = true;
             lblTotal.Font = new Font("Segoe UI", 26.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotal.ForeColor = Color.Blue;
             lblTotal.Location = new Point(166, 57);
             lblTotal.Margin = new Padding(4, 0, 4, 0);
             lblTotal.Name = "lblTotal";
-            lblTotal.Size = new Size(243, 71);
+            lblTotal.Size = new Size(260, 60);
             lblTotal.TabIndex = 2;
             lblTotal.Text = "₱ 210.00";
+            lblTotal.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label7
             // 
@@ -361,12 +361,24 @@
             btnCheckout.Text = "CHECKOUT";
             btnCheckout.UseVisualStyleBackColor = false;
             // 
+            // lblRole
+            // 
+            lblRole.AutoSize = true;
+            lblRole.Font = new Font("Times New Roman", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblRole.ForeColor = Color.MidnightBlue;
+            lblRole.Location = new Point(1694, 38);
+            lblRole.Name = "lblRole";
+            lblRole.Size = new Size(104, 34);
+            lblRole.TabIndex = 45;
+            lblRole.Text = "Cashier";
+            // 
             // CashierDashboard
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
             ClientSize = new Size(1924, 1094);
+            Controls.Add(lblRole);
             Controls.Add(btnCheckout);
             Controls.Add(pnlTotal);
             Controls.Add(btnClearOrder);
@@ -383,13 +395,12 @@
             Controls.Add(pictureBox1);
             Controls.Add(label3);
             Controls.Add(label1);
-            Controls.Add(label4);
+            Controls.Add(lblWelcome);
             Controls.Add(label2);
             Controls.Add(panel1);
             Name = "CashierDashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "CashierDashboard";
-          
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -412,7 +423,7 @@
         private Button btnProducts;
         private Button btnNewSale;
         private PictureBox pictureBox4;
-        private Label label4;
+        private Label lblWelcome;
         private Label label2;
         private Label label1;
         private Label label3;
@@ -435,5 +446,6 @@
         private Label lblItemCount;
         private Label lblTotal;
         private Button btnCheckout;
+        private Label lblRole;
     }
 }

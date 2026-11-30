@@ -212,7 +212,7 @@
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Times New Roman", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(1279, 120);
+            btnSearch.Location = new Point(1279, 118);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(147, 53);
             btnSearch.TabIndex = 30;
@@ -236,7 +236,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("Times New Roman", 15F);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(1549, 222);
+            label4.Location = new Point(1500, 223);
             label4.Name = "label4";
             label4.Size = new Size(90, 34);
             label4.TabIndex = 37;
@@ -247,7 +247,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 15F);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(1084, 217);
+            label3.Location = new Point(1035, 223);
             label3.Name = "label3";
             label3.Size = new Size(196, 34);
             label3.TabIndex = 35;
@@ -267,17 +267,19 @@
             // txtContactPerson
             // 
             txtContactPerson.Font = new Font("Times New Roman", 10F);
-            txtContactPerson.Location = new Point(1081, 250);
+            txtContactPerson.Location = new Point(1032, 260);
+            txtContactPerson.Multiline = true;
             txtContactPerson.Name = "txtContactPerson";
-            txtContactPerson.Size = new Size(300, 30);
+            txtContactPerson.Size = new Size(385, 50);
             txtContactPerson.TabIndex = 33;
             // 
             // txtSupplierName
             // 
             txtSupplierName.Font = new Font("Times New Roman", 10F);
-            txtSupplierName.Location = new Point(583, 258);
+            txtSupplierName.Location = new Point(583, 259);
+            txtSupplierName.Multiline = true;
             txtSupplierName.Name = "txtSupplierName";
-            txtSupplierName.Size = new Size(300, 30);
+            txtSupplierName.Size = new Size(385, 50);
             txtSupplierName.TabIndex = 32;
             // 
             // label5
@@ -305,7 +307,7 @@
             label6.AutoSize = true;
             label6.Font = new Font("Times New Roman", 15F);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(1084, 323);
+            label6.Location = new Point(1035, 325);
             label6.Name = "label6";
             label6.Size = new Size(111, 34);
             label6.TabIndex = 41;
@@ -325,25 +327,28 @@
             // txtAddress
             // 
             txtAddress.Font = new Font("Times New Roman", 10F);
-            txtAddress.Location = new Point(1081, 362);
+            txtAddress.Location = new Point(1032, 362);
+            txtAddress.Multiline = true;
             txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(300, 30);
+            txtAddress.Size = new Size(385, 50);
             txtAddress.TabIndex = 39;
             // 
             // txtEmail
             // 
             txtEmail.Font = new Font("Times New Roman", 10F);
             txtEmail.Location = new Point(583, 362);
+            txtEmail.Multiline = true;
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(300, 30);
+            txtEmail.Size = new Size(385, 50);
             txtEmail.TabIndex = 38;
             // 
             // txtPhone
             // 
             txtPhone.Font = new Font("Times New Roman", 9F);
-            txtPhone.Location = new Point(1549, 258);
+            txtPhone.Location = new Point(1500, 259);
+            txtPhone.Multiline = true;
             txtPhone.Name = "txtPhone";
-            txtPhone.Size = new Size(300, 28);
+            txtPhone.Size = new Size(385, 50);
             txtPhone.TabIndex = 44;
             // 
             // dgvSuppliers
@@ -428,9 +433,10 @@
             // txtSearch
             // 
             txtSearch.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.Location = new Point(583, 127);
+            txtSearch.Location = new Point(583, 118);
+            txtSearch.Multiline = true;
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(690, 47);
+            txtSearch.Size = new Size(690, 55);
             txtSearch.TabIndex = 29;
             // 
             // AdminSupplierForm
@@ -438,7 +444,7 @@
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
-            ClientSize = new Size(1918, 1061);
+            ClientSize = new Size(1918, 1094);
             Controls.Add(dgvSuppliers);
             Controls.Add(btnClear);
             Controls.Add(btnDelete);

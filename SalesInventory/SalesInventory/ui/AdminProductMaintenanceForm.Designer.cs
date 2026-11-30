@@ -66,6 +66,7 @@
             btnClear = new Button();
             label10 = new Label();
             label11 = new Label();
+            btnPriceTiers = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
@@ -254,7 +255,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Times New Roman", 15F);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(560, 242);
+            label2.Location = new Point(883, 250);
             label2.Name = "label2";
             label2.Size = new Size(187, 34);
             label2.TabIndex = 5;
@@ -265,7 +266,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 15F);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(874, 242);
+            label3.Location = new Point(1188, 250);
             label3.Name = "label3";
             label3.Size = new Size(122, 34);
             label3.TabIndex = 6;
@@ -276,7 +277,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("Times New Roman", 15F);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(1201, 242);
+            label4.Location = new Point(1515, 250);
             label4.Name = "label4";
             label4.Size = new Size(114, 34);
             label4.TabIndex = 7;
@@ -287,7 +288,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Times New Roman", 15F);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(1520, 242);
+            label5.Location = new Point(1523, 356);
             label5.Name = "label5";
             label5.Size = new Size(87, 34);
             label5.TabIndex = 8;
@@ -295,7 +296,7 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(569, 278);
+            textBox1.Location = new Point(883, 286);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(300, 31);
             textBox1.TabIndex = 9;
@@ -303,7 +304,7 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(883, 278);
+            comboBox1.Location = new Point(1197, 286);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(300, 33);
             comboBox1.TabIndex = 10;
@@ -311,7 +312,7 @@
             // comboBox2
             // 
             comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(1529, 278);
+            comboBox2.Location = new Point(1523, 393);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(300, 33);
             comboBox2.TabIndex = 11;
@@ -319,7 +320,7 @@
             // comboBox3
             // 
             comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(1209, 278);
+            comboBox3.Location = new Point(1523, 286);
             comboBox3.Name = "comboBox3";
             comboBox3.Size = new Size(300, 33);
             comboBox3.TabIndex = 12;
@@ -362,7 +363,7 @@
             label9.AutoSize = true;
             label9.Font = new Font("Times New Roman", 15F);
             label9.ForeColor = Color.Black;
-            label9.Location = new Point(1529, 357);
+            label9.Location = new Point(569, 250);
             label9.Name = "label9";
             label9.Size = new Size(147, 34);
             label9.TabIndex = 16;
@@ -384,14 +385,14 @@
             // 
             // numericUpDown3
             // 
-            numericUpDown3.Location = new Point(1209, 393);
+            numericUpDown3.Location = new Point(1197, 393);
             numericUpDown3.Name = "numericUpDown3";
             numericUpDown3.Size = new Size(300, 31);
             numericUpDown3.TabIndex = 19;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(1529, 393);
+            textBox2.Location = new Point(569, 286);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(300, 31);
             textBox2.TabIndex = 20;
@@ -415,7 +416,7 @@
             btnAdd.Font = new Font("Times New Roman", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAdd.Location = new Point(569, 513);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(270, 90);
+            btnAdd.Size = new Size(171, 90);
             btnAdd.TabIndex = 22;
             btnAdd.Text = "ADD";
             btnAdd.UseVisualStyleBackColor = false;
@@ -426,9 +427,9 @@
             btnUpdate.BackColor = Color.Orange;
             btnUpdate.FlatStyle = FlatStyle.Flat;
             btnUpdate.Font = new Font("Times New Roman", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUpdate.Location = new Point(891, 513);
+            btnUpdate.Location = new Point(840, 515);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(270, 90);
+            btnUpdate.Size = new Size(171, 90);
             btnUpdate.TabIndex = 23;
             btnUpdate.Text = "UPDATE";
             btnUpdate.UseVisualStyleBackColor = false;
@@ -439,9 +440,9 @@
             btnDelete.BackColor = Color.Red;
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.Font = new Font("Times New Roman", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDelete.Location = new Point(1227, 513);
+            btnDelete.Location = new Point(1108, 515);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(270, 90);
+            btnDelete.Size = new Size(171, 90);
             btnDelete.TabIndex = 24;
             btnDelete.Text = "DELETE";
             btnDelete.UseVisualStyleBackColor = false;
@@ -452,9 +453,9 @@
             btnClear.BackColor = Color.Gray;
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Times New Roman", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClear.Location = new Point(1559, 513);
+            btnClear.Location = new Point(1385, 515);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(270, 90);
+            btnClear.Size = new Size(171, 90);
             btnClear.TabIndex = 25;
             btnClear.Text = "CLEAR";
             btnClear.UseVisualStyleBackColor = false;
@@ -481,12 +482,25 @@
             label11.TabIndex = 27;
             label11.Text = "___________________________________________________________________________________________________________________________________________________________________________________";
             // 
+            // btnPriceTiers
+            // 
+            btnPriceTiers.BackColor = Color.FromArgb(0, 192, 0);
+            btnPriceTiers.FlatStyle = FlatStyle.Flat;
+            btnPriceTiers.Font = new Font("Times New Roman", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPriceTiers.Location = new Point(1654, 510);
+            btnPriceTiers.Name = "btnPriceTiers";
+            btnPriceTiers.Size = new Size(171, 90);
+            btnPriceTiers.TabIndex = 28;
+            btnPriceTiers.Text = "PRICE TIERS";
+            btnPriceTiers.UseVisualStyleBackColor = false;
+            // 
             // AdminProductMaintenanceForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
-            ClientSize = new Size(1924, 1170);
+            ClientSize = new Size(1918, 1094);
+            Controls.Add(btnPriceTiers);
             Controls.Add(label11);
             Controls.Add(label10);
             Controls.Add(btnClear);
@@ -570,5 +584,6 @@
         private Button btnClear;
         private Label label10;
         private Label label11;
+        private Button btnPriceTiers;
     }
 }

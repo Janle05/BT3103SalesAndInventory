@@ -34,21 +34,43 @@ namespace SalesInventory.ui
         {
             try
             {
+                string[] lines = receiptText.Replace("\r", "").TrimEnd('\n').Split('\n');
+
+                const int paperWidth = 315;      
+                const int margin = 10;
+                const int lineHeight = 15;       
+
+                int paperHeight = lines.Length * lineHeight + margin * 2 + 20;
+
                 PrintDocument document = new PrintDocument();
+                document.DocumentName = "Receipt " + this.Text;
+                document.DefaultPageSettings.PaperSize = new PaperSize("Receipt 80mm", paperWidth, paperHeight);
+                document.DefaultPageSettings.Margins = new Margins(margin, margin, margin, margin);
 
                 document.PrintPage += (s, args) =>
                 {
-                    using (Font font = new Font("Consolas", 9))
+                    if (args.Graphics == null)
+                        return;
+
+                    using (Font font = new Font("Consolas", 8f))
                     {
-                        args.Graphics?.DrawString(receiptText, font, Brushes.Black, args.MarginBounds);
+                        float y = margin;
+
+                        foreach (string line in lines)
+                        {
+                            args.Graphics.DrawString(line, font, Brushes.Black, margin, y);
+                            y += lineHeight;
+                        }
                     }
+
+                    args.HasMorePages = false;
                 };
 
                 using (PrintPreviewDialog preview = new PrintPreviewDialog())
                 {
                     preview.Document = document;
-                    preview.Width = 800;
-                    preview.Height = 700;
+                    preview.Width = 500;
+                    preview.Height = 800;
                     preview.ShowDialog(this);
                 }
             }

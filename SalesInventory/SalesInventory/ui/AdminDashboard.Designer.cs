@@ -271,7 +271,7 @@
             dgvLowStock.Margin = new Padding(2);
             dgvLowStock.Name = "dgvLowStock";
             dgvLowStock.RowHeadersWidth = 62;
-            dgvLowStock.Size = new Size(1307, 495);
+            dgvLowStock.Size = new Size(1257, 495);
             dgvLowStock.TabIndex = 33;
             dgvLowStock.CellContentClick += dgvLowStock_CellContentClick;
             // 

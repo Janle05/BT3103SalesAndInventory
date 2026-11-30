@@ -15,9 +15,13 @@ namespace SalesInventory.ui
             NavHelper.Wire(this, "Payments");
             GridHelper.Apply(dgvPayments);
 
+            // Default: huling 30 araw hanggang ngayon
             dtpStart.Value = DateTime.Today.AddDays(-30);
             dtpEnd.Value = DateTime.Today;
 
+            FormHelper.LinkAllCheckBox(chkAllTransactions, dtpStart, dtpEnd);
+
+            btnSearch.Click -= btnSearch_Click;
             btnSearch.Click += btnSearch_Click;
 
             LoadPayments(false);
@@ -27,7 +31,8 @@ namespace SalesInventory.ui
         {
             try
             {
-                var list = salesService.GetPayments(dtpStart.Value, dtpEnd.Value);
+                var range = FormHelper.DateRange(chkAllTransactions, dtpStart, dtpEnd);
+                var list = salesService.GetPayments(range.From, range.To);
 
                 dgvPayments.DataSource = list;
                 GridHelper.FormatColumns(dgvPayments);
@@ -57,7 +62,7 @@ namespace SalesInventory.ui
             LoadPayments(true);
         }
 
-        
+      
         private void AdminPayment_Load(object sender, EventArgs e) { }
         private void btnDashboard_Click(object sender, EventArgs e) { }
     }

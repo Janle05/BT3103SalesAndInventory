@@ -49,6 +49,7 @@
             dgvPayments = new DataGridView();
             label4 = new Label();
             label5 = new Label();
+            chkAllTransactions = new CheckBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvPayments).BeginInit();
@@ -207,15 +208,15 @@
             dtpStart.Location = new Point(583, 277);
             dtpStart.Margin = new Padding(4, 5, 4, 5);
             dtpStart.Name = "dtpStart";
-            dtpStart.Size = new Size(376, 31);
+            dtpStart.Size = new Size(289, 31);
             dtpStart.TabIndex = 10;
             // 
             // dtpEnd
             // 
-            dtpEnd.Location = new Point(1060, 275);
+            dtpEnd.Location = new Point(946, 275);
             dtpEnd.Margin = new Padding(4, 5, 4, 5);
             dtpEnd.Name = "dtpEnd";
-            dtpEnd.Size = new Size(416, 31);
+            dtpEnd.Size = new Size(288, 31);
             dtpEnd.TabIndex = 11;
             // 
             // label2
@@ -233,7 +234,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
-            label3.Location = new Point(1060, 244);
+            label3.Location = new Point(946, 244);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
             label3.Size = new Size(108, 26);
@@ -245,7 +246,7 @@
             btnSearch.BackColor = Color.DodgerBlue;
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Times New Roman", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSearch.Location = new Point(1599, 244);
+            btnSearch.Location = new Point(1501, 259);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(237, 64);
             btnSearch.TabIndex = 14;
@@ -280,12 +281,24 @@
             label5.TabIndex = 26;
             label5.Text = "___________________________________________________________________________________________________________________________________________________________________________________";
             // 
+            // chkAllTransactions
+            // 
+            chkAllTransactions.AutoSize = true;
+            chkAllTransactions.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            chkAllTransactions.Location = new Point(1278, 275);
+            chkAllTransactions.Name = "chkAllTransactions";
+            chkAllTransactions.Size = new Size(205, 30);
+            chkAllTransactions.TabIndex = 29;
+            chkAllTransactions.Text = "All Transactions";
+            chkAllTransactions.UseVisualStyleBackColor = true;
+            // 
             // AdminPayment
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
             ClientSize = new Size(1918, 1094);
+            Controls.Add(chkAllTransactions);
             Controls.Add(label5);
             Controls.Add(label4);
             Controls.Add(dgvPayments);
@@ -331,5 +344,6 @@
         private DataGridView dgvPayments;
         private Label label4;
         private Label label5;
+        private CheckBox chkAllTransactions;
     }
 }

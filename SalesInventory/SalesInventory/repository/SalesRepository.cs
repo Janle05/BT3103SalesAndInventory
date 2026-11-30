@@ -1,6 +1,8 @@
 ﻿using Microsoft.Data.SqlClient;
 using SalesInventory.businesslogic;
 using SalesInventory.Database;
+using System;
+using System.Collections.Generic;
 
 namespace SalesInventory.Repository
 {
@@ -13,6 +15,7 @@ namespace SalesInventory.Repository
             db = new DatabaseConnection();
         }
 
+        // Lahat ng sales sa pagitan ng dalawang petsa (kasama ang buong araw ng "to")
         public List<SaleRecord> GetSales(DateTime from, DateTime to)
         {
             List<SaleRecord> list = new List<SaleRecord>();
@@ -73,6 +76,7 @@ namespace SalesInventory.Repository
                         SaleID,
                         PaymentDate,
                         PaymentMethod,
+                        ISNULL(ReferenceNumber, '') AS ReferenceNumber,
                         AmountPaid,
                         ChangeAmount
                     FROM Payments
@@ -97,6 +101,7 @@ namespace SalesInventory.Repository
                                 SaleID = Convert.ToInt32(reader["SaleID"]),
                                 PaymentDate = Convert.ToDateTime(reader["PaymentDate"]),
                                 PaymentMethod = reader["PaymentMethod"]?.ToString() ?? "",
+                                ReferenceNumber = reader["ReferenceNumber"]?.ToString() ?? "",
                                 AmountPaid = Convert.ToDecimal(reader["AmountPaid"]),
                                 ChangeAmount = Convert.ToDecimal(reader["ChangeAmount"])
                             });
@@ -108,6 +113,7 @@ namespace SalesInventory.Repository
             return list;
         }
 
+        // Report: ilan ang naibenta at magkano ang kinita kada product
         public List<ProductSalesRow> GetProductSales(DateTime from, DateTime to)
         {
             List<ProductSalesRow> list = new List<ProductSalesRow>();
@@ -152,6 +158,7 @@ namespace SalesInventory.Repository
             return list;
         }
 
+        // Report: Total Sales at Total Transaction
         public SalesSummary GetSummary(DateTime from, DateTime to)
         {
             SalesSummary summary = new SalesSummary();

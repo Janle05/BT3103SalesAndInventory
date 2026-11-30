@@ -50,6 +50,7 @@
             lblTotalSales = new Label();
             label6 = new Label();
             lblTotalTransactions = new Label();
+            chkAllTransactions = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvMySales).BeginInit();
@@ -123,7 +124,6 @@
             label1.Size = new Size(349, 45);
             label1.TabIndex = 20;
             label1.Text = "POINT OF SALES";
-        
             // 
             // lblWelcome
             // 
@@ -149,7 +149,7 @@
             // 
             // dtpStart
             // 
-            dtpStart.Location = new Point(615, 228);
+            dtpStart.Location = new Point(614, 193);
             dtpStart.Name = "dtpStart";
             dtpStart.Size = new Size(259, 31);
             dtpStart.TabIndex = 22;
@@ -158,7 +158,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Times New Roman", 11F);
-            label2.Location = new Point(615, 191);
+            label2.Location = new Point(614, 156);
             label2.Name = "label2";
             label2.Size = new Size(101, 25);
             label2.TabIndex = 23;
@@ -166,7 +166,7 @@
             // 
             // dtpEnd
             // 
-            dtpEnd.Location = new Point(892, 228);
+            dtpEnd.Location = new Point(947, 193);
             dtpEnd.Name = "dtpEnd";
             dtpEnd.Size = new Size(259, 31);
             dtpEnd.TabIndex = 24;
@@ -175,7 +175,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 11F);
-            label3.Location = new Point(892, 191);
+            label3.Location = new Point(947, 156);
             label3.Name = "label3";
             label3.Size = new Size(94, 25);
             label3.TabIndex = 25;
@@ -186,7 +186,7 @@
             btnSearch.BackColor = Color.DodgerBlue;
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Times New Roman", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSearch.Location = new Point(1170, 216);
+            btnSearch.Location = new Point(1249, 181);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(128, 43);
             btnSearch.TabIndex = 26;
@@ -277,12 +277,24 @@
             lblTotalTransactions.TabIndex = 34;
             lblTotalTransactions.Text = "4";
             // 
+            // chkAllTransactions
+            // 
+            chkAllTransactions.AutoSize = true;
+            chkAllTransactions.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            chkAllTransactions.Location = new Point(615, 253);
+            chkAllTransactions.Name = "chkAllTransactions";
+            chkAllTransactions.Size = new Size(205, 30);
+            chkAllTransactions.TabIndex = 35;
+            chkAllTransactions.Text = "All Transactions";
+            chkAllTransactions.UseVisualStyleBackColor = true;
+            // 
             // CashierSalesForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
             ClientSize = new Size(1918, 1094);
+            Controls.Add(chkAllTransactions);
             Controls.Add(lblTotalTransactions);
             Controls.Add(label6);
             Controls.Add(lblTotalSales);
@@ -333,5 +345,6 @@
         private Label lblTotalSales;
         private Label label6;
         private Label lblTotalTransactions;
+        private CheckBox chkAllTransactions;
     }
 }

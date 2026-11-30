@@ -1,6 +1,6 @@
 ﻿namespace SalesInventory.ui
 {
-   
+    
     public static class NavHelper
     {
         private static bool isSwitching = false;
@@ -8,13 +8,13 @@
         private static readonly string[] Pages =
         {
             "Dashboard", "Suppliers", "Categories", "Products", "Inventory",
-            "Payments", "Sales", "Reports", "Logout"
+            "Payments", "Sales", "Reports", "Archive", "Logout"
         };
 
-       
+        // Tawagin sa constructor ng bawat admin form:  NavHelper.Wire(this, "Suppliers");
         public static void Wire(Form form, string currentPage)
         {
-           
+            // Kapag isinara ang form gamit ang X (hindi paglipat), lalabas na ang buong program.
             form.FormClosed += (s, e) =>
             {
                 if (!isSwitching)
@@ -22,6 +22,9 @@
                     Application.Exit();
                 }
             };
+
+            // Idagdag ang "Archive" button sa sidebar kung wala pa (hindi mo na kailangang gumuhit)
+            EnsureArchiveButton(form);
 
             foreach (Button btn in GetButtons(form))
             {
@@ -32,14 +35,13 @@
                     continue;
                 }
 
-                
                 string target = text;
 
                 btn.Click += (s, e) =>
                 {
                     if (target.Equals(currentPage, StringComparison.OrdinalIgnoreCase))
                     {
-                        return;
+                        return; // nandito ka na sa page na yan
                     }
 
                     Go(form, target);
@@ -104,6 +106,7 @@
                 "Payments" => new AdminPayment(),
                 "Sales" => new AdminSales(),
                 "Reports" => new AdminReports(),
+                "Archive" => new AdminArchiveForm(),
                 _ => null
             };
 
@@ -123,6 +126,44 @@
             {
                 isSwitching = false;
             }
+        }
+
+        // Ginagawa nitong kopya ng "Reports" button at inilalagay sa ilalim nito.
+        private static void EnsureArchiveButton(Form form)
+        {
+            Button? reports = GetButtons(form).FirstOrDefault(b => b.Text.Trim().Equals("Reports", StringComparison.OrdinalIgnoreCase));
+
+            if (reports == null || reports.Parent == null)
+                return;
+
+            if (GetButtons(form).Any(b => b.Text.Trim().Equals("Archive", StringComparison.OrdinalIgnoreCase)))
+                return;
+
+            Button? sales = GetButtons(form).FirstOrDefault(b => b.Text.Trim().Equals("Sales", StringComparison.OrdinalIgnoreCase));
+
+            // Ang pagitan ng magkasunod na button sa sidebar
+            int step = sales != null ? Math.Abs(reports.Top - sales.Top) : reports.Height;
+
+            Button archive = new Button
+            {
+                Text = "Archive",
+                Size = reports.Size,
+                Font = reports.Font,
+                ForeColor = reports.ForeColor,
+                BackColor = reports.BackColor,
+                FlatStyle = reports.FlatStyle,
+                TextAlign = reports.TextAlign,
+                Anchor = reports.Anchor,
+                Cursor = reports.Cursor,
+                UseVisualStyleBackColor = false,
+                Location = new Point(reports.Left, reports.Top + step)
+            };
+
+            archive.FlatAppearance.BorderColor = reports.FlatAppearance.BorderColor;
+            archive.FlatAppearance.BorderSize = reports.FlatAppearance.BorderSize;
+
+            reports.Parent.Controls.Add(archive);
+            archive.BringToFront();
         }
 
         private static IEnumerable<Button> GetButtons(Control parent)

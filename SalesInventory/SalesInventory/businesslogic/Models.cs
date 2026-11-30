@@ -2,6 +2,7 @@
 
 namespace SalesInventory.businesslogic
 {
+    
     public class DashboardStats
     {
         public int TotalProducts { get; set; }
@@ -47,8 +48,12 @@ namespace SalesInventory.businesslogic
 
         [DisplayName("Status")]
         public string StockStatus { get; set; } = "";
+
+        [DisplayName("Last Received")]
+        public string LastReceived { get; set; } = "";
     }
 
+    // Laman ng Sales Transactions grid
     public class SaleRecord
     {
         [DisplayName("Sale ID")]
@@ -80,6 +85,9 @@ namespace SalesInventory.businesslogic
 
         [DisplayName("Method")]
         public string PaymentMethod { get; set; } = "";
+
+        [DisplayName("Reference No.")]
+        public string ReferenceNumber { get; set; } = "";
 
         [DisplayName("Amount Paid")]
         public decimal AmountPaid { get; set; }

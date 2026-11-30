@@ -1,9 +1,9 @@
 ﻿namespace SalesInventory.ui
 {
-   
+    // Pare-parehong itsura at behavior ng lahat ng DataGridView.
     public static class GridHelper
     {
-       
+        // Tawagin ISANG BESES sa constructor ng form.
         public static void Apply(DataGridView dgv)
         {
             dgv.ReadOnly = true;
@@ -22,6 +22,7 @@
             dgv.DefaultCellStyle.SelectionBackColor = Color.Navy;
         }
 
+        // Tawagin PAGKATAPOS i-set ang DataSource (para sa format ng pera at petsa).
         public static void FormatColumns(DataGridView dgv)
         {
             foreach (DataGridViewColumn col in dgv.Columns)
@@ -30,6 +31,7 @@
                 {
                     col.DefaultCellStyle.Format = "N2";
                     col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                    col.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
                 }
                 else if (col.ValueType == typeof(DateTime))
                 {

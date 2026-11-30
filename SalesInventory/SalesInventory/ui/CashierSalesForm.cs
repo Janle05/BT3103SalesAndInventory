@@ -22,6 +22,9 @@ namespace SalesInventory.ui
             dtpStart.Value = DateTime.Today;
             dtpEnd.Value = DateTime.Today;
 
+            // "All Transactions": kapag naka-check, hindi na ginagamit ang Start at End Date
+            FormHelper.LinkAllCheckBox(chkAllTransactions, dtpStart, dtpEnd);
+
             btnSearch.Click += btnSearch_Click;
             btnViewReceipt.Click += btnViewReceipt_Click;
 
@@ -32,8 +35,10 @@ namespace SalesInventory.ui
         {
             try
             {
+                var range = FormHelper.DateRange(chkAllTransactions, dtpStart, dtpEnd);
+
                 List<CashierSaleRecord> list =
-                    cashierService.GetMySales(Session.UserId, dtpStart.Value, dtpEnd.Value);
+                    cashierService.GetMySales(Session.UserId, range.From, range.To);
 
                 dgvMySales.DataSource = list;
                 GridHelper.FormatColumns(dgvMySales);

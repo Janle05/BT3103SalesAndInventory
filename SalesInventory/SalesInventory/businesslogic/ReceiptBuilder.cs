@@ -2,16 +2,22 @@
 
 namespace SalesInventory.businesslogic
 {
-    // Ginagawang text ang ReceiptData (40 characters ang lapad, pang-thermal printer)
     public static class ReceiptBuilder
     {
         private const int Width = 40;
 
+        private const string StoreName = "SALES AND INVENTORY SYSTEM";
+        private const string StoreAddress = "Balayan, Batangas";
+        private const string StoreTin = "VAT REG TIN: 183-756-980-439";
+
+        private const decimal VatRate = 0.12m;
+
         public static string Build(ReceiptData r)
         {
             StringBuilder sb = new StringBuilder();
-
-            sb.AppendLine(Center("SALES AND INVENTORY SYSTEM"));
+            sb.AppendLine(Center(StoreName));
+            sb.AppendLine(Center(StoreAddress));
+            sb.AppendLine(Center(StoreTin));
             sb.AppendLine(Center("OFFICIAL RECEIPT"));
             sb.AppendLine(new string('=', Width));
             sb.AppendLine("Receipt #: " + r.SaleID.ToString("D6"));
@@ -28,11 +34,28 @@ namespace SalesInventory.businesslogic
             }
 
             sb.AppendLine(new string('-', Width));
+
+            // VAT: Total = VATable Sales + VAT
+            decimal vatableSales = Math.Round(r.TotalAmount / (1 + VatRate), 2);
+            decimal vat = r.TotalAmount - vatableSales;
+
+            sb.AppendLine(Line("VATable Sales", vatableSales.ToString("N2")));
+            sb.AppendLine(Line("VAT (12%)", vat.ToString("N2")));
+            sb.AppendLine(Line("VAT-Exempt Sales", "0.00"));
+            sb.AppendLine(new string('-', Width));
+
             sb.AppendLine(Line("TOTAL", "PHP " + r.TotalAmount.ToString("N2")));
             sb.AppendLine(Line("Paid (" + r.PaymentMethod + ")", "PHP " + r.AmountPaid.ToString("N2")));
             sb.AppendLine(Line("Change", "PHP " + r.ChangeAmount.ToString("N2")));
+
+            if (!string.IsNullOrWhiteSpace(r.ReferenceNumber))
+            {
+                sb.AppendLine(Line("Ref No.", r.ReferenceNumber));
+            }
+
             sb.AppendLine(new string('=', Width));
             sb.AppendLine(Center("Thank you! Please come again."));
+            sb.AppendLine(Center("Prices are VAT-inclusive."));
 
             return sb.ToString();
         }

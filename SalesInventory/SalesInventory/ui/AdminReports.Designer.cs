@@ -55,6 +55,7 @@
             label4 = new Label();
             label7 = new Label();
             label8 = new Label();
+            chkAllTransactions = new CheckBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
@@ -84,7 +85,7 @@
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Times New Roman", 15F, FontStyle.Bold);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(0, 1022);
+            btnLogout.Location = new Point(-2, 1019);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(506, 72);
             btnLogout.TabIndex = 21;
@@ -252,7 +253,7 @@
             btnGenerate.BackColor = Color.DodgerBlue;
             btnGenerate.FlatStyle = FlatStyle.Flat;
             btnGenerate.Font = new Font("Times New Roman", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnGenerate.Location = new Point(1259, 219);
+            btnGenerate.Location = new Point(1470, 231);
             btnGenerate.Name = "btnGenerate";
             btnGenerate.Size = new Size(192, 53);
             btnGenerate.TabIndex = 17;
@@ -285,25 +286,27 @@
             // 
             // lblTotalTransactions
             // 
-            lblTotalTransactions.AutoSize = true;
+            lblTotalTransactions.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblTotalTransactions.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalTransactions.Location = new Point(34, 343);
             lblTotalTransactions.Margin = new Padding(4, 0, 4, 0);
             lblTotalTransactions.Name = "lblTotalTransactions";
-            lblTotalTransactions.Size = new Size(41, 48);
+            lblTotalTransactions.Size = new Size(260, 45);
             lblTotalTransactions.TabIndex = 32;
             lblTotalTransactions.Text = "0";
+            lblTotalTransactions.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblTotalSales
             // 
-            lblTotalSales.AutoSize = true;
+            lblTotalSales.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblTotalSales.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalSales.Location = new Point(34, 152);
+            lblTotalSales.Location = new Point(34, 166);
             lblTotalSales.Margin = new Padding(4, 0, 4, 0);
             lblTotalSales.Name = "lblTotalSales";
-            lblTotalSales.Size = new Size(41, 48);
+            lblTotalSales.Size = new Size(260, 45);
             lblTotalSales.TabIndex = 31;
             lblTotalSales.Text = "0";
+            lblTotalSales.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label6
             // 
@@ -356,12 +359,24 @@
             label8.TabIndex = 29;
             label8.Text = "___________________________________________________________________________________________________________________________________________________________________________________";
             // 
+            // chkAllTransactions
+            // 
+            chkAllTransactions.AutoSize = true;
+            chkAllTransactions.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            chkAllTransactions.Location = new Point(1232, 244);
+            chkAllTransactions.Name = "chkAllTransactions";
+            chkAllTransactions.Size = new Size(205, 30);
+            chkAllTransactions.TabIndex = 30;
+            chkAllTransactions.Text = "All Transactions";
+            chkAllTransactions.UseVisualStyleBackColor = true;
+            // 
             // AdminReports
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
             ClientSize = new Size(1918, 1094);
+            Controls.Add(chkAllTransactions);
             Controls.Add(label8);
             Controls.Add(label7);
             Controls.Add(panel2);
@@ -415,5 +430,6 @@
         private Label label5;
         private Label label7;
         private Label label8;
+        private CheckBox chkAllTransactions;
     }
 }

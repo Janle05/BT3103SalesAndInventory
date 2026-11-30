@@ -9,6 +9,10 @@
         public string PaymentMethod { get; private set; } = "Cash";
         public decimal AmountPaid { get; private set; }
         public decimal ChangeAmount { get; private set; }
+        public string? ReferenceNumber { get; private set; }
+
+        // Ilang digit ang GCash reference number (13 ang karaniwan). Palitan kung iba ang gusto ninyo.
+        private const int GCashReferenceLength = 13;
 
         public PaymentForm(decimal total)
         {
@@ -28,6 +32,19 @@
             numAmountReceived.Minimum = 0;
             numAmountReceived.Maximum = 99999999;
             numAmountReceived.Value = Math.Min(total, numAmountReceived.Maximum);
+
+            // Reference number: number lang, at lalabas lang kapag GCash
+            txtReference.MaxLength = GCashReferenceLength;
+            txtReference.KeyPress += (s, e) =>
+            {
+                if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                {
+                    e.Handled = true;
+                }
+            };
+
+            // Para sa amount: nakalagay sa right
+            numAmountReceived.TextAlign = HorizontalAlignment.Right;
 
             btnCancel.DialogResult = DialogResult.Cancel;
             this.AcceptButton = btnConfirm;
@@ -69,6 +86,10 @@
 
                 numAmountReceived.Enabled = isCash;
 
+                // Reference No. ay para sa GCash lang
+                lblReference.Visible = !isCash;
+                txtReference.Visible = !isCash;
+
                 decimal paid = numAmountReceived.Value;
 
                 if (paid >= totalAmount)
@@ -104,7 +125,25 @@
                 return;
             }
 
+            string reference = txtReference.Text.Trim();
+
+            if (cmbMethod.Text != "Cash")
+            {
+                if (reference.Length != GCashReferenceLength || !reference.All(char.IsDigit))
+                {
+                    MessageBox.Show(
+                        "Please enter the " + GCashReferenceLength + "-digit GCash reference number.",
+                        "Payment",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    txtReference.Focus();
+                    return;
+                }
+            }
+
             PaymentMethod = cmbMethod.Text;
+            ReferenceNumber = cmbMethod.Text == "Cash" ? null : reference;
             AmountPaid = paid;
             ChangeAmount = paid - totalAmount;
 

@@ -6,11 +6,11 @@ namespace SalesInventory.ui
     public partial class AdminProductMaintenanceForm : Form
     {
         private readonly ProductService productService;
+        private readonly ArchiveService archiveService = new ArchiveService();
         private int selectedProductID = 0;
 
         private readonly Dictionary<int, string> categoryNames = new Dictionary<int, string>();
         private readonly Dictionary<int, string> supplierNames = new Dictionary<int, string>();
-
 
         public AdminProductMaintenanceForm()
         {
@@ -41,43 +41,18 @@ namespace SalesInventory.ui
             button11.Click -= button11_Click;
             button11.Click += button11_Click;
 
+            btnPriceTiers.Click -= btnPriceTiers_Click;
+            btnPriceTiers.Click += btnPriceTiers_Click;
+
             dgvProducts.CellClick -= dgvProducts_CellClick;
             dgvProducts.CellClick += dgvProducts_CellClick;
 
             dgvProducts.CellFormatting -= dgvProducts_CellFormatting;
             dgvProducts.CellFormatting += dgvProducts_CellFormatting;
-
         }
-
-        private void dgvProducts_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
-                return;
-
-            string column = dgvProducts.Columns[e.ColumnIndex].Name;
-
-            if (column != "CategoryName" && column != "SupplierName")
-                return;
-
-            if (dgvProducts.Rows[e.RowIndex].DataBoundItem is not Product product)
-                return;
-
-            string? name;
-
-            if (column == "CategoryName")
-                categoryNames.TryGetValue(product.CategoryID, out name);
-            else
-                supplierNames.TryGetValue(product.SupplierID, out name);
-
-            e.Value = name ?? "";
-            e.FormattingApplied = true;
-        }
-
-
 
         private void ConfigureControls()
         {
-            
             textBox2.ReadOnly = true;
 
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -89,19 +64,17 @@ namespace SalesInventory.ui
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
 
-            // Hindi pwedeng negative
+            numericUpDown1.TextAlign = HorizontalAlignment.Right;
+
+           
+
             numericUpDown1.Minimum = 0;
             numericUpDown2.Minimum = 0;
             numericUpDown3.Minimum = 0;
-
-            // Unit Price
             numericUpDown1.DecimalPlaces = 2;
             numericUpDown1.Maximum = 999999999;
 
-            // Initial Stock / Stock
             numericUpDown2.Maximum = 999999999;
-
-            // Reorder Level
             numericUpDown3.Maximum = 999999999;
 
             FormHelper.ShowStatus(this, comboBox2, false);
@@ -116,11 +89,19 @@ namespace SalesInventory.ui
 
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ProductID", HeaderText = "Product ID", DataPropertyName = "ProductID", Width = 80 });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ProductName", HeaderText = "Product Name", DataPropertyName = "ProductName", Width = 150 });
+                // Nakatago ang ID columns (kailangan pa rin ng code), at ang ipinapakita ay ang PANGALAN
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "CategoryID", HeaderText = "Category ID", DataPropertyName = "CategoryID", Visible = false });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "SupplierID", HeaderText = "Supplier ID", DataPropertyName = "SupplierID", Visible = false });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "CategoryName", HeaderText = "Category", Width = 120 });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "SupplierName", HeaderText = "Supplier", Width = 140 });
-                dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "UnitPrice", HeaderText = "Unit Price", DataPropertyName = "UnitPrice", Width = 90 });
+                dgvProducts.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "UnitPrice",
+                    HeaderText = "Unit Price",
+                    DataPropertyName = "UnitPrice",
+                    Width = 90,
+                    DefaultCellStyle = new DataGridViewCellStyle { Format = "N2", Alignment = DataGridViewContentAlignment.MiddleRight }
+                });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "StockQuantity", HeaderText = "Stock Quantity", DataPropertyName = "StockQuantity", Width = 100 });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "ReorderLevel", HeaderText = "Reorder Level", DataPropertyName = "ReorderLevel", Width = 90 });
                 dgvProducts.Columns.Add(new DataGridViewTextBoxColumn { Name = "Status", HeaderText = "Status", DataPropertyName = "Status", Width = 80 });
@@ -136,7 +117,8 @@ namespace SalesInventory.ui
                 dgvProducts.DefaultCellStyle.SelectionForeColor = Color.White;
                 dgvProducts.DefaultCellStyle.SelectionBackColor = Color.Navy;
 
-                dgvProducts.DataSource = productService.GetAllProducts();
+                dgvProducts.DataSource = productService.GetAllProducts()
+                    .Where(p => p.Status != "Archived").ToList();
                 dgvProducts.ClearSelection();
             }
             catch (Exception ex)
@@ -165,17 +147,18 @@ namespace SalesInventory.ui
                 foreach (Category c in all)
                     categoryNames[c.CategoryID] = c.CategoryName;
 
-                // Active lang ang mapipili sa dropdown
                 comboBox1.DataSource = all.Where(c => c.Status == "Active").ToList();
                 comboBox1.SelectedIndex = -1;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading categories:\n" + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Error loading categories:\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
-
 
         private void LoadSuppliers()
         {
@@ -198,11 +181,13 @@ namespace SalesInventory.ui
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading suppliers:\n" + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Error loading suppliers:\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
-
 
         private bool ValidateInputs()
         {
@@ -248,7 +233,7 @@ namespace SalesInventory.ui
                     UnitPrice = numericUpDown1.Value,
                     InitialStock = Convert.ToInt32(numericUpDown2.Value),
                     ReorderLevel = Convert.ToInt32(numericUpDown3.Value),
-                    Status = "Active"
+                    Status = "Active" // laging Active ang bagong product
                 };
 
                 productService.AddProduct(product);
@@ -330,7 +315,7 @@ namespace SalesInventory.ui
                 {
                     MessageBox.Show(
                         "Please select a product first.",
-                        "Deactivate Product",
+                        "Delete Product",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
 
@@ -338,18 +323,18 @@ namespace SalesInventory.ui
                 }
 
                 DialogResult result = MessageBox.Show(
-                    "Are you sure you want to deactivate this product?",
-                    "Confirm Deactivation",
+                    "Delete this product?\nIt will be moved to the Archive, where you can restore it later.",
+                    "Confirm Delete",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
                 if (result != DialogResult.Yes)
                     return;
 
-                productService.DeactivateProduct(selectedProductID);
+                archiveService.Archive(ArchiveType.Product, selectedProductID);
 
                 MessageBox.Show(
-                    "Product deactivated successfully!",
+                    "Product deleted and moved to the Archive.",
                     "Success",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -360,7 +345,7 @@ namespace SalesInventory.ui
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Error deactivating product:\n" + ex.Message,
+                    "Error deleting product:\n" + ex.Message,
                     "Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -380,7 +365,8 @@ namespace SalesInventory.ui
                     return;
                 }
 
-                var results = productService.SearchProducts(keyword);
+                var results = productService.SearchProducts(keyword)
+                    .Where(p => p.Status != "Archived").ToList();
 
                 dgvProducts.DataSource = null;
                 dgvProducts.DataSource = results;
@@ -426,7 +412,6 @@ namespace SalesInventory.ui
                 numericUpDown2.Value = Convert.ToDecimal(row.Cells["StockQuantity"].Value);
                 numericUpDown3.Value = Convert.ToDecimal(row.Cells["ReorderLevel"].Value);
 
-                // Ang stock ay babaguhin lang sa Inventory page, hindi dito
                 numericUpDown2.Enabled = false;
 
                 string status = row.Cells["Status"].Value?.ToString() ?? "Active";
@@ -447,6 +432,49 @@ namespace SalesInventory.ui
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+        }
+
+        private void btnPriceTiers_Click(object? sender, EventArgs e)
+        {
+            if (selectedProductID == 0)
+            {
+                MessageBox.Show(
+                    "Please select a product from the table first.",
+                    "Price Tiers",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            using (PriceTiersDialog dialog = new PriceTiersDialog(selectedProductID, textBox1.Text.Trim(), numericUpDown1.Value))
+            {
+                dialog.ShowDialog(this);
+            }
+        }
+
+        private void dgvProducts_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            string column = dgvProducts.Columns[e.ColumnIndex].Name;
+
+            if (column != "CategoryName" && column != "SupplierName")
+                return;
+
+            if (dgvProducts.Rows[e.RowIndex].DataBoundItem is not Product product)
+                return;
+
+            string? name;
+
+            if (column == "CategoryName")
+                categoryNames.TryGetValue(product.CategoryID, out name);
+            else
+                supplierNames.TryGetValue(product.SupplierID, out name);
+
+            e.Value = name ?? "";
+            e.FormattingApplied = true;
         }
 
         private void dgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -478,12 +506,12 @@ namespace SalesInventory.ui
             numericUpDown2.Value = 0;
             numericUpDown3.Value = 0;
 
-            
             numericUpDown2.Enabled = true;
 
             dgvProducts.ClearSelection();
         }
 
+        
         private void AdminProductMaintenanceForm_Load(object sender, EventArgs e) { }
         private void btnDashboard_Click(object sender, EventArgs e) { }
         private void btnCategories_Click(object sender, EventArgs e) { }

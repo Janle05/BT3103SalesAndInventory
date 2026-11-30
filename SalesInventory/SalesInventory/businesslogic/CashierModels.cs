@@ -19,6 +19,10 @@ namespace SalesInventory.businesslogic
 
         [DisplayName("Stock")]
         public int StockQuantity { get; set; }
+
+        // Halimbawa "6+ @ 60.00" kapag may bundle price ang product
+        [DisplayName("Bulk Price")]
+        public string BulkPrice { get; set; } = "";
     }
 
     // Isang linya sa Current Order (kanang grid)
@@ -62,6 +66,7 @@ namespace SalesInventory.businesslogic
         public decimal TotalAmount { get; set; }
         public decimal AmountPaid { get; set; }
         public decimal ChangeAmount { get; set; }
+        public string ReferenceNumber { get; set; } = "";
         public List<ReceiptItem> Items { get; set; } = new List<ReceiptItem>();
     }
 

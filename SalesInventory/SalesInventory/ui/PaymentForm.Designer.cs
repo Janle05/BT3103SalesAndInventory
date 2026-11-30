@@ -39,6 +39,8 @@
             lblChange = new Label();
             btnConfirm = new Button();
             btnCancel = new Button();
+            lblReference = new Label();
+            txtReference = new TextBox();
             ((System.ComponentModel.ISupportInitialize)numAmountReceived).BeginInit();
             SuspendLayout();
             // 
@@ -146,7 +148,7 @@
             btnConfirm.FlatStyle = FlatStyle.Flat;
             btnConfirm.Font = new Font("Times New Roman", 10F, FontStyle.Bold);
             btnConfirm.ForeColor = Color.White;
-            btnConfirm.Location = new Point(64, 667);
+            btnConfirm.Location = new Point(64, 777);
             btnConfirm.Margin = new Padding(4, 5, 4, 5);
             btnConfirm.Name = "btnConfirm";
             btnConfirm.Size = new Size(239, 93);
@@ -160,7 +162,7 @@
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.Font = new Font("Times New Roman", 10F, FontStyle.Bold);
             btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(337, 667);
+            btnCancel.Location = new Point(337, 777);
             btnCancel.Margin = new Padding(4, 5, 4, 5);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(239, 93);
@@ -168,12 +170,33 @@
             btnCancel.Text = "CANCEL";
             btnCancel.UseVisualStyleBackColor = false;
             // 
+            // lblReference
+            // 
+            lblReference.AutoSize = true;
+            lblReference.Font = new Font("Times New Roman", 12F, FontStyle.Bold);
+            lblReference.Location = new Point(64, 651);
+            lblReference.Margin = new Padding(4, 0, 4, 0);
+            lblReference.Name = "lblReference";
+            lblReference.Size = new Size(239, 26);
+            lblReference.TabIndex = 11;
+            lblReference.Text = "GCash Reference No.:";
+            // 
+            // txtReference
+            // 
+            txtReference.Location = new Point(337, 643);
+            txtReference.Multiline = true;
+            txtReference.Name = "txtReference";
+            txtReference.Size = new Size(225, 34);
+            txtReference.TabIndex = 12;
+            // 
             // PaymentForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightBlue;
             ClientSize = new Size(693, 978);
+            Controls.Add(txtReference);
+            Controls.Add(lblReference);
             Controls.Add(btnCancel);
             Controls.Add(btnConfirm);
             Controls.Add(lblChange);
@@ -208,5 +231,7 @@
         private Label lblChange;
         private Button btnConfirm;
         private Button btnCancel;
+        private Label lblReference;
+        private TextBox txtReference;
     }
 }

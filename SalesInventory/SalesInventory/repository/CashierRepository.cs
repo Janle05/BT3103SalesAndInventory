@@ -29,7 +29,12 @@ namespace SalesInventory.Repository
                         p.ProductName,
                         c.CategoryName,
                         p.UnitPrice,
-                        p.StockQuantity
+                        p.StockQuantity,
+                        ISNULL((SELECT TOP 1 CAST(t.MinQuantity AS VARCHAR(10)) + '+ @ ' +
+                                       CONVERT(VARCHAR(20), t.UnitPrice)
+                                FROM ProductPriceTiers t
+                                WHERE t.ProductID = p.ProductID
+                                ORDER BY t.MinQuantity), '') AS BulkPrice
                     FROM Products p
                     INNER JOIN Categories c ON c.CategoryID = p.CategoryID
                     WHERE p.Status = 'Active'
@@ -55,7 +60,8 @@ namespace SalesInventory.Repository
                                 ProductName = reader["ProductName"]?.ToString() ?? "",
                                 CategoryName = reader["CategoryName"]?.ToString() ?? "",
                                 UnitPrice = Convert.ToDecimal(reader["UnitPrice"]),
-                                StockQuantity = Convert.ToInt32(reader["StockQuantity"])
+                                StockQuantity = Convert.ToInt32(reader["StockQuantity"]),
+                                BulkPrice = reader["BulkPrice"]?.ToString() ?? ""
                             });
                         }
                     }
@@ -67,7 +73,7 @@ namespace SalesInventory.Repository
 
         // CHECKOUT: lahat ay nasa isang transaction.
         // Kapag may isang pumalya (halimbawa kulang ang stock), walang masasave kahit isa.
-        public int CreateSale(int cashierID, List<OrderLine> lines, string paymentMethod, decimal amountPaid)
+        public int CreateSale(int cashierID, List<OrderLine> lines, string paymentMethod, decimal amountPaid, string? referenceNumber = null)
         {
             using (SqlConnection con = db.GetConnection())
             {
@@ -124,6 +130,9 @@ namespace SalesInventory.Repository
                                 unitPrice = Convert.ToDecimal(result);
                             }
 
+                            // Bundle / bulk price: kung umabot sa MinQuantity, gamitin ang mas mababang presyo
+                            unitPrice = GetTierPrice(con, tran, line.ProductID, line.Quantity, unitPrice);
+
                             decimal lineTotal = unitPrice * line.Quantity;
                             total += lineTotal;
 
@@ -179,8 +188,8 @@ namespace SalesInventory.Repository
                         }
 
                         string insertPayment = @"
-                            INSERT INTO Payments (SaleID, PaymentDate, PaymentMethod, AmountPaid, ChangeAmount)
-                            VALUES (@SaleID, GETDATE(), @Method, @Paid, @Change)";
+                            INSERT INTO Payments (SaleID, PaymentDate, PaymentMethod, AmountPaid, ChangeAmount, ReferenceNumber)
+                            VALUES (@SaleID, GETDATE(), @Method, @Paid, @Change, @Reference)";
 
                         using (SqlCommand cmd = new SqlCommand(insertPayment, con, tran))
                         {
@@ -188,6 +197,8 @@ namespace SalesInventory.Repository
                             cmd.Parameters.AddWithValue("@Method", paymentMethod);
                             cmd.Parameters.AddWithValue("@Paid", amountPaid);
                             cmd.Parameters.AddWithValue("@Change", change);
+                            cmd.Parameters.AddWithValue("@Reference",
+                                string.IsNullOrWhiteSpace(referenceNumber) ? DBNull.Value : referenceNumber.Trim());
                             cmd.ExecuteNonQuery();
                         }
 
@@ -202,6 +213,63 @@ namespace SalesInventory.Repository
                     }
                 }
             }
+        }
+
+        // Presyo kada unit para sa isang dami (para sa Current Order ng Cashier)
+        public decimal GetUnitPrice(int productID, int quantity)
+        {
+            using (SqlConnection con = db.GetConnection())
+            {
+                con.Open();
+
+                decimal basePrice;
+
+                using (SqlCommand cmd = new SqlCommand(
+                    "SELECT UnitPrice FROM Products WHERE ProductID = @ProductID", con))
+                {
+                    cmd.Parameters.AddWithValue("@ProductID", productID);
+
+                    object? result = cmd.ExecuteScalar();
+
+                    if (result == null || result == DBNull.Value)
+                    {
+                        throw new Exception("Product not found.");
+                    }
+
+                    basePrice = Convert.ToDecimal(result);
+                }
+
+                return GetTierPrice(con, null, productID, quantity, basePrice);
+            }
+        }
+
+        // Hinahanap ang pinakamataas na MinQuantity na naaabot ng binili
+        private static decimal GetTierPrice(SqlConnection con, SqlTransaction? tran, int productID, int quantity, decimal basePrice)
+        {
+            string query = @"
+                SELECT TOP 1 UnitPrice
+                FROM ProductPriceTiers
+                WHERE ProductID = @ProductID
+                  AND MinQuantity <= @Qty
+                ORDER BY MinQuantity DESC";
+
+            using (SqlCommand cmd = new SqlCommand(query, con, tran))
+            {
+                cmd.Parameters.AddWithValue("@ProductID", productID);
+                cmd.Parameters.AddWithValue("@Qty", quantity);
+
+                object? result = cmd.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    decimal tierPrice = Convert.ToDecimal(result);
+
+                    // Hindi kailanman tataas sa regular na presyo
+                    return tierPrice < basePrice ? tierPrice : basePrice;
+                }
+            }
+
+            return basePrice;
         }
 
         // Datos para sa resibo
@@ -220,6 +288,7 @@ namespace SalesInventory.Repository
                         u.Username,
                         s.TotalAmount,
                         ISNULL(p.PaymentMethod, '') AS PaymentMethod,
+                        ISNULL(p.ReferenceNumber, '') AS ReferenceNumber,
                         ISNULL(p.AmountPaid, s.TotalAmount) AS AmountPaid,
                         ISNULL(p.ChangeAmount, 0) AS ChangeAmount
                     FROM Sales s
@@ -243,6 +312,7 @@ namespace SalesInventory.Repository
                         receipt.Cashier = reader["Username"]?.ToString() ?? "";
                         receipt.TotalAmount = Convert.ToDecimal(reader["TotalAmount"]);
                         receipt.PaymentMethod = reader["PaymentMethod"]?.ToString() ?? "";
+                        receipt.ReferenceNumber = reader["ReferenceNumber"]?.ToString() ?? "";
                         receipt.AmountPaid = Convert.ToDecimal(reader["AmountPaid"]);
                         receipt.ChangeAmount = Convert.ToDecimal(reader["ChangeAmount"]);
                     }

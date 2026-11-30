@@ -5,6 +5,7 @@ namespace SalesInventory.ui
     public partial class AdminSupplierForm : Form
     {
         private readonly SupplierService supplierService;
+        private readonly ArchiveService archiveService = new ArchiveService();
         private int selectedSupplierID = 0;
 
         public AdminSupplierForm()
@@ -17,10 +18,9 @@ namespace SalesInventory.ui
             GridHelper.Apply(dgvSuppliers);
 
             ConfigureControls();
+            ConfigureInputRules();
             LoadSuppliers();
 
-            // "-=" muna bago "+=" para hindi tumakbo ng dalawang beses
-            // kahit naka-wire din ang button sa Designer.
             btnAdd.Click -= btnAdd_Click;
             btnAdd.Click += btnAdd_Click;
 
@@ -48,8 +48,61 @@ namespace SalesInventory.ui
             cmbStatus.Items.Add("Inactive");
             cmbStatus.SelectedIndex = 0;
 
+            // Bagong supplier = automatic na Active, kaya nakatago muna ang Status
             FormHelper.ShowStatus(this, cmbStatus, false);
+        }
 
+        // Mga patakaran sa pag-type (galing sa instructor)
+        private void ConfigureInputRules()
+        {
+            // Multiline lahat ng textbox para makita ang mahabang text
+            FormHelper.MakeMultiline(txtSupplierName);
+            FormHelper.MakeMultiline(txtContactPerson);
+            FormHelper.MakeMultiline(txtEmail);
+            FormHelper.MakeMultiline(txtAddress);
+
+            // Phone: number lang at 11 digits lang
+            FormHelper.DigitsOnly(txtPhone, 11);
+
+            // Contact person ay pangalan, kaya bawal ang number
+            FormHelper.LettersOnly(txtContactPerson);
+
+            // Label sa loob ng search box
+            txtSearch.PlaceholderText = "Search by supplier name, contact person, phone or email...";
+        }
+
+        // Tinitiyak na tama ang laman bago i-save
+        private bool ValidateInput()
+        {
+            if (string.IsNullOrWhiteSpace(txtSupplierName.Text))
+            {
+                MessageBox.Show("Supplier name is required.", "Validation",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtSupplierName.Focus();
+                return false;
+            }
+
+            string contact = txtContactPerson.Text.Trim();
+
+            if (contact.Length > 0 && !contact.All(FormHelper.IsNameChar))
+            {
+                MessageBox.Show("The contact person must be a name. Numbers are not allowed.", "Validation",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtContactPerson.Focus();
+                return false;
+            }
+
+            string phone = txtPhone.Text.Trim();
+
+            if (phone.Length != 11 || !phone.All(char.IsDigit))
+            {
+                MessageBox.Show("The phone number must be exactly 11 digits (example: 09123456789).", "Validation",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPhone.Focus();
+                return false;
+            }
+
+            return true;
         }
 
         private void LoadSuppliers()
@@ -57,7 +110,9 @@ namespace SalesInventory.ui
             try
             {
                 dgvSuppliers.DataSource = null;
-                dgvSuppliers.DataSource = supplierService.GetAllSuppliers();
+                // Hindi ipinapakita ang mga nasa Archive
+                dgvSuppliers.DataSource = supplierService.GetAllSuppliers()
+                    .Where(x => x.Status != "Archived").ToList();
                 dgvSuppliers.ClearSelection();
             }
             catch (Exception ex)
@@ -83,13 +138,9 @@ namespace SalesInventory.ui
             if (cmbStatus.Items.Count > 0)
                 cmbStatus.SelectedIndex = 0;
 
-            dgvSuppliers.ClearSelection();
-
-
-            FormHelper.ShowStatus(this, cmbStatus, false);   // BAGO
+            FormHelper.ShowStatus(this, cmbStatus, false);
 
             dgvSuppliers.ClearSelection();
-
         }
 
         private Supplier ReadForm()
@@ -102,6 +153,7 @@ namespace SalesInventory.ui
                 PhoneNumber = txtPhone.Text.Trim(),
                 EmailAddress = txtEmail.Text.Trim(),
                 PhysicalAddress = txtAddress.Text.Trim(),
+                // Add (walang napili) = laging Active. Update = kung ano ang pinili sa dropdown.
                 Status = selectedSupplierID == 0 ? "Active" : cmbStatus.Text
             };
         }
@@ -127,6 +179,7 @@ namespace SalesInventory.ui
                 if (cmbStatus.Items.Contains(status))
                     cmbStatus.SelectedItem = status;
 
+                // May napiling supplier, kaya pwede nang i-edit ang Status
                 FormHelper.ShowStatus(this, cmbStatus, true);
             }
             catch (Exception ex)
@@ -148,6 +201,9 @@ namespace SalesInventory.ui
         {
             try
             {
+                if (!ValidateInput())
+                    return;
+
                 Supplier supplier = ReadForm();
                 supplier.SupplierID = 0;
 
@@ -187,6 +243,9 @@ namespace SalesInventory.ui
                     return;
                 }
 
+                if (!ValidateInput())
+                    return;
+
                 supplierService.UpdateSupplier(ReadForm());
 
                 MessageBox.Show(
@@ -216,7 +275,7 @@ namespace SalesInventory.ui
                 {
                     MessageBox.Show(
                         "Please select a supplier first.",
-                        "Deactivate Supplier",
+                        "Delete Supplier",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
 
@@ -224,18 +283,18 @@ namespace SalesInventory.ui
                 }
 
                 DialogResult result = MessageBox.Show(
-                    "Are you sure you want to deactivate this supplier?",
-                    "Confirm Deactivation",
+                    "Delete this supplier?\nIt will be moved to the Archive, where you can restore it later.",
+                    "Confirm Delete",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
                 if (result != DialogResult.Yes)
                     return;
 
-                supplierService.DeactivateSupplier(selectedSupplierID);
+                archiveService.Archive(ArchiveType.Supplier, selectedSupplierID);
 
                 MessageBox.Show(
-                    "Supplier deactivated successfully!",
+                    "Supplier deleted and moved to the Archive.",
                     "Success",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -247,7 +306,7 @@ namespace SalesInventory.ui
             {
                 MessageBox.Show(
                     ex.Message,
-                    "Unable to Deactivate Supplier",
+                    "Unable to Delete Supplier",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
@@ -262,7 +321,8 @@ namespace SalesInventory.ui
         {
             try
             {
-                var results = supplierService.SearchSuppliers(txtSearch.Text);
+                var results = supplierService.SearchSuppliers(txtSearch.Text)
+                    .Where(x => x.Status != "Archived").ToList();
 
                 dgvSuppliers.DataSource = null;
                 dgvSuppliers.DataSource = results;
@@ -287,6 +347,7 @@ namespace SalesInventory.ui
             }
         }
 
+      
         private void button9_Click(object sender, EventArgs e) { }
         private void AdminSupplierForm_Load(object sender, EventArgs e) { }
         private void btnCategories_Click(object sender, EventArgs e) { }

@@ -26,11 +26,18 @@ namespace SalesInventory.ui
             dgvOrder.DataSource = order;
             GridHelper.FormatColumns(dgvOrder);
 
+            // Label sa loob ng search box
+            txtSearch.PlaceholderText = "Search by product name...";
+
+            // Presyo: nakalagay sa right
+            lblTotal.TextAlign = ContentAlignment.MiddleRight;
+
             numQuantity.Minimum = 1;
             numQuantity.Maximum = 9999;
             numQuantity.Value = 1;
 
-            
+            lblWelcome.Text = "Hello, " + (Session.CurrentUser?.Username ?? "Cashier") + "!";
+            lblRole.Text = Session.CurrentUser?.Role ?? "Cashier";
 
             LoadCategories();
             LoadProducts();
@@ -187,9 +194,14 @@ namespace SalesInventory.ui
                 return;
             }
 
+            // Bundle / bulk price: ang presyo kada unit ay depende sa KABUUANG dami ng product sa order
+            int newTotalQuantity = alreadyInOrder + quantity;
+            decimal unitPrice = cashierService.GetUnitPrice(product.ProductID, newTotalQuantity);
+
             if (existing != null)
             {
-                existing.Quantity = alreadyInOrder + quantity;
+                existing.Quantity = newTotalQuantity;
+                existing.UnitPrice = unitPrice;
                 order.ResetBindings();
             }
             else
@@ -198,7 +210,7 @@ namespace SalesInventory.ui
                 {
                     ProductID = product.ProductID,
                     ProductName = product.ProductName,
-                    UnitPrice = product.UnitPrice,
+                    UnitPrice = unitPrice,
                     Quantity = quantity
                 });
             }
@@ -314,7 +326,8 @@ namespace SalesInventory.ui
                         Session.UserId,
                         order.ToList(),
                         payment.PaymentMethod,
-                        payment.AmountPaid);
+                        payment.AmountPaid,
+                        payment.ReferenceNumber);
 
                     order.Clear();
                     UpdateTotals();
@@ -368,4 +381,3 @@ namespace SalesInventory.ui
         }
     }
 }
-
