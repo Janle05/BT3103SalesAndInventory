@@ -13,7 +13,6 @@ namespace SalesInventory.Repository
             db = new DatabaseConnection();
         }
 
-        // CREATE
         public void AddProduct(Product product)
         {
             using (SqlConnection con = db.GetConnection())
@@ -59,7 +58,6 @@ namespace SalesInventory.Repository
             }
         }
 
-        // READ
         public List<Product> GetAllProducts()
         {
             List<Product> list = new List<Product>();
@@ -97,9 +95,7 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // UPDATE
-        // Hindi na ginagalaw dito ang stock. Sa Inventory form na babaguhin ang stock
-        // para may history (StockMovements) at hindi nabubura ang stock kapag nag-update ng presyo.
+        
         public void UpdateProduct(Product product)
         {
             using (SqlConnection con = db.GetConnection())
@@ -131,7 +127,6 @@ namespace SalesInventory.Repository
             }
         }
 
-        // DEACTIVATE
         public void DeactivateProduct(int productID)
         {
             using (SqlConnection con = db.GetConnection())
@@ -151,7 +146,6 @@ namespace SalesInventory.Repository
             }
         }
 
-        // SEARCH
         public List<Product> SearchProducts(string keyword)
         {
             List<Product> list = new List<Product>();
@@ -192,7 +186,6 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // DASHBOARD: mga numero sa apat na kulay na box
         public DashboardStats GetDashboardStats()
         {
             DashboardStats stats = new DashboardStats();
@@ -229,7 +222,6 @@ namespace SalesInventory.Repository
             return stats;
         }
 
-        // DASHBOARD: listahan ng low stock / out of stock
         public List<LowStockItem> GetLowStockItems()
         {
             List<LowStockItem> list = new List<LowStockItem>();

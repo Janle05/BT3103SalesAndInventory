@@ -15,10 +15,12 @@ namespace SalesInventory.ui
             NavHelper.Wire(this, "Reports");
             GridHelper.Apply(dgvReport);
 
-            // Default: huling 30 araw hanggang ngayon
             dtpStart.Value = DateTime.Today.AddDays(-30);
             dtpEnd.Value = DateTime.Today;
 
+            FormHelper.LinkAllCheckBox(chkAllTransactions, dtpStart, dtpEnd);
+
+            btnGenerate.Click -= btnGenerate_Click;
             btnGenerate.Click += btnGenerate_Click;
 
             GenerateReport(false);
@@ -28,8 +30,10 @@ namespace SalesInventory.ui
         {
             try
             {
-                var rows = salesService.GetProductSales(dtpStart.Value, dtpEnd.Value);
-                SalesSummary summary = salesService.GetSummary(dtpStart.Value, dtpEnd.Value);
+                var range = FormHelper.DateRange(chkAllTransactions, dtpStart, dtpEnd);
+
+                var rows = salesService.GetProductSales(range.From, range.To);
+                SalesSummary summary = salesService.GetSummary(range.From, range.To);
 
                 dgvReport.DataSource = rows;
                 GridHelper.FormatColumns(dgvReport);
@@ -61,9 +65,6 @@ namespace SalesInventory.ui
         {
             GenerateReport(true);
         }
-
-        // WALA NANG LAMAN (NavHelper na ang gumagawa). HUWAG BURAHIN:
-        // baka naka-wire sa .Designer.cs.
         private void btnDashboard_Click(object sender, EventArgs e) { }
     }
 }

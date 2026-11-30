@@ -5,7 +5,6 @@ namespace SalesInventory.businesslogic
     public class LoginService
     {
         private readonly UserRepository userRepository;
-
         public LoginService()
         {
             userRepository = new UserRepository();

@@ -1,9 +1,7 @@
 ﻿namespace SalesInventory.ui
 {
-   
     public static class GridHelper
     {
-       
         public static void Apply(DataGridView dgv)
         {
             dgv.ReadOnly = true;
@@ -30,6 +28,7 @@
                 {
                     col.DefaultCellStyle.Format = "N2";
                     col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                    col.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
                 }
                 else if (col.ValueType == typeof(DateTime))
                 {

@@ -19,20 +19,20 @@ namespace SalesInventory.ui
             NavHelper.Wire(this, "Inventory");
             GridHelper.Apply(dgvInventory);
 
-            // Ang tatlong button sa baba ay may bago nang gamit:
-            //   ADD    -> STOCK IN   (dagdag stock)
-            //   UPDATE -> SET COUNT  (itakda ang eksaktong bilang)
-            //   DELETE -> STOCK OUT  (bawas stock)
-            btnAdd.Text = "STOCK IN";
-            btnUpdate.Text = "SET COUNT";
-            btnDelete.Text = "STOCK OUT";
+            btnAdd.Text = "UPDATE STOCK";
+            btnUpdate.Visible = false;
+            btnDelete.Visible = false;
 
+            btnSearch.Click -= btnSearch_Click;
             btnSearch.Click += btnSearch_Click;
-            btnAdd.Click += btnStockIn_Click;
-            btnUpdate.Click += btnSetCount_Click;
-            btnDelete.Click += btnStockOut_Click;
 
+            btnAdd.Click -= btnUpdateStock_Click;
+            btnAdd.Click += btnUpdateStock_Click;
+
+            dgvInventory.CellClick -= dgvInventory_CellClick;
             dgvInventory.CellClick += dgvInventory_CellClick;
+
+            dgvInventory.DataBindingComplete -= dgvInventory_DataBindingComplete;
             dgvInventory.DataBindingComplete += dgvInventory_DataBindingComplete;
 
             LoadInventory();
@@ -94,7 +94,7 @@ namespace SalesInventory.ui
             LoadInventory();
         }
 
-        private bool HasSelection()
+        private void btnUpdateStock_Click(object? sender, EventArgs e)
         {
             if (selectedProductID == 0)
             {
@@ -104,132 +104,45 @@ namespace SalesInventory.ui
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
 
-                return false;
+                return;
             }
 
-            return true;
-        }
-
-        // STOCK IN
-        private void btnStockIn_Click(object? sender, EventArgs e)
-        {
-            if (!HasSelection())
-                return;
-
-            var input = InputDialogs.AskQuantity(
-                "Stock In",
-                selectedProductName + "\nCurrent stock: " + selectedStock,
-                1,
-                1000000,
-                1,
-                "Delivery from supplier");
+            var input = InputDialogs.AskStockUpdate(selectedProductName, selectedStock);
 
             if (!input.Ok)
                 return;
 
             try
             {
-                inventoryService.StockIn(selectedProductID, input.Quantity, input.Reason, Session.UserId);
+                string message;
 
-                MessageBox.Show(
-                    "Stock added successfully!",
-                    "Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                if (input.Type == "Stock In")
+                {
+                    inventoryService.StockIn(selectedProductID, input.Quantity, input.Reason, Session.UserId, input.Date);
+                    message = "Stock added successfully!";
+                }
+                else if (input.Type == "Stock Out")
+                {
+                    inventoryService.StockOut(selectedProductID, input.Quantity, input.Reason, Session.UserId);
+                    message = "Stock removed successfully!";
+                }
+                else
+                {
+                    inventoryService.SetCount(selectedProductID, input.Quantity, input.Reason, Session.UserId);
+                    message = "Stock count updated successfully!";
+                }
 
-                LoadInventory();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Unable to Stock In",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
-
-        // STOCK OUT
-        private void btnStockOut_Click(object? sender, EventArgs e)
-        {
-            if (!HasSelection())
-                return;
-
-            if (selectedStock <= 0)
-            {
-                MessageBox.Show(
-                    "This product has no stock to remove.",
-                    "Stock Out",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
-                return;
-            }
-
-            var input = InputDialogs.AskQuantity(
-                "Stock Out",
-                selectedProductName + "\nCurrent stock: " + selectedStock,
-                1,
-                selectedStock,
-                1,
-                "Damaged / expired");
-
-            if (!input.Ok)
-                return;
-
-            try
-            {
-                inventoryService.StockOut(selectedProductID, input.Quantity, input.Reason, Session.UserId);
-
-                MessageBox.Show(
-                    "Stock removed successfully!",
-                    "Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                MessageBox.Show(message, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 LoadInventory();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Unable to Stock Out",
+                MessageBox.Show(ex.Message, "Unable to Update Stock",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        // SET COUNT (physical count)
-        private void btnSetCount_Click(object? sender, EventArgs e)
-        {
-            if (!HasSelection())
-                return;
-
-            var input = InputDialogs.AskQuantity(
-                "Set Stock Count",
-                selectedProductName + "\nCurrent stock: " + selectedStock + "\nType the correct count.",
-                0,
-                1000000,
-                selectedStock,
-                "Physical count");
-
-            if (!input.Ok)
-                return;
-
-            try
-            {
-                inventoryService.SetCount(selectedProductID, input.Quantity, input.Reason, Session.UserId);
-
-                MessageBox.Show(
-                    "Stock count updated successfully!",
-                    "Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                LoadInventory();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message, "Unable to Update Count",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
-
-        
         private void btnDashboard_Click(object sender, EventArgs e) { }
     }
 }

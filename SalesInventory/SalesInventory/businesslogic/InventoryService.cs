@@ -10,13 +10,12 @@ namespace SalesInventory.businesslogic
         {
             repository = new InventoryRepository();
         }
-
-        public List<InventoryItem> GetInventory(string keyword)
+       public List<InventoryItem> GetInventory(string keyword)
         {
             return repository.GetInventory((keyword ?? "").Trim());
         }
 
-        public void StockIn(int productID, int quantity, string reason, int userID)
+        public void StockIn(int productID, int quantity, string reason, int userID, DateTime? receivedDate = null)
         {
             if (productID <= 0)
                 throw new Exception("Please select a product first.");
@@ -24,12 +23,16 @@ namespace SalesInventory.businesslogic
             if (quantity <= 0)
                 throw new Exception("Quantity must be greater than zero.");
 
+            if (receivedDate.HasValue && receivedDate.Value.Date > DateTime.Today)
+                throw new Exception("The date received cannot be in the future.");
+
             repository.ChangeStock(
                 productID,
                 quantity,
                 "Stock In",
                 string.IsNullOrWhiteSpace(reason) ? "Stock in" : reason,
-                userID);
+                userID,
+                receivedDate);
         }
 
         public void StockOut(int productID, int quantity, string reason, int userID)

@@ -7,7 +7,6 @@ namespace SalesInventory.Repository
     public class UserRepository
     {
         private readonly DatabaseConnection databaseConnection;
-
         public UserRepository()
         {
             databaseConnection = new DatabaseConnection();

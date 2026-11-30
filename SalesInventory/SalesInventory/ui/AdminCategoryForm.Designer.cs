@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminCategoryForm));
             panel1 = new Panel();
             btnLogout = new Button();
-            btnTransactions = new Button();
             btnReports = new Button();
             btnPaymensts = new Button();
             btnSales = new Button();
@@ -65,7 +64,6 @@
             // 
             panel1.BackColor = Color.MidnightBlue;
             panel1.Controls.Add(btnLogout);
-            panel1.Controls.Add(btnTransactions);
             panel1.Controls.Add(btnReports);
             panel1.Controls.Add(btnPaymensts);
             panel1.Controls.Add(btnSales);
@@ -92,18 +90,6 @@
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = true;
             btnLogout.Click += btnLogout_Click;
-            // 
-            // btnTransactions
-            // 
-            btnTransactions.FlatStyle = FlatStyle.Flat;
-            btnTransactions.Font = new Font("Times New Roman", 15F, FontStyle.Bold);
-            btnTransactions.ForeColor = Color.White;
-            btnTransactions.Location = new Point(0, 746);
-            btnTransactions.Name = "btnTransactions";
-            btnTransactions.Size = new Size(505, 71);
-            btnTransactions.TabIndex = 20;
-            btnTransactions.Text = "Transactions";
-            btnTransactions.UseVisualStyleBackColor = true;
             // 
             // btnReports
             // 
@@ -230,6 +216,7 @@
             // 
             txtSearch.Font = new Font("Times New Roman", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSearch.Location = new Point(576, 119);
+            txtSearch.Multiline = true;
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(689, 42);
             txtSearch.TabIndex = 4;
@@ -252,16 +239,18 @@
             // 
             txtCategory.Font = new Font("Times New Roman", 12F);
             txtCategory.Location = new Point(576, 241);
+            txtCategory.Multiline = true;
             txtCategory.Name = "txtCategory";
-            txtCategory.Size = new Size(300, 35);
+            txtCategory.Size = new Size(385, 50);
             txtCategory.TabIndex = 6;
             // 
             // txtDescription
             // 
             txtDescription.Font = new Font("Times New Roman", 12F);
-            txtDescription.Location = new Point(949, 241);
+            txtDescription.Location = new Point(1017, 241);
+            txtDescription.Multiline = true;
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(503, 35);
+            txtDescription.Size = new Size(385, 50);
             txtDescription.TabIndex = 7;
             // 
             // label2
@@ -280,7 +269,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 15F);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(949, 198);
+            label3.Location = new Point(1017, 198);
             label3.Name = "label3";
             label3.Size = new Size(151, 34);
             label3.TabIndex = 29;
@@ -290,7 +279,7 @@
             // 
             cmbStatus.Font = new Font("Times New Roman", 12F);
             cmbStatus.FormattingEnabled = true;
-            cmbStatus.Location = new Point(1521, 241);
+            cmbStatus.Location = new Point(1479, 241);
             cmbStatus.Name = "cmbStatus";
             cmbStatus.Size = new Size(320, 35);
             cmbStatus.TabIndex = 30;
@@ -301,7 +290,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("Times New Roman", 15F);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(1521, 198);
+            label4.Location = new Point(1479, 198);
             label4.Name = "label4";
             label4.Size = new Size(87, 34);
             label4.TabIndex = 31;
@@ -420,7 +409,6 @@
 
         private Panel panel1;
         private Button btnLogout;
-        private Button btnTransactions;
         private Button btnReports;
         private Button btnPaymensts;
         private Button btnSales;

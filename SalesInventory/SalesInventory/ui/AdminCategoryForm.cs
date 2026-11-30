@@ -7,6 +7,7 @@ namespace SalesInventory.ui
     public partial class AdminCategoryForm : Form
     {
         private readonly CategoryService categoryService;
+        private readonly ArchiveService archiveService = new ArchiveService();
         private int selectedCategoryID = 0;
 
         public AdminCategoryForm()
@@ -19,9 +20,9 @@ namespace SalesInventory.ui
             GridHelper.Apply(dgvCategories);
 
             ConfigureControls();
+            ConfigureInputRules();
             LoadCategories();
 
-            // "-=" muna bago "+=" para hindi tumakbo ng dalawang beses
             btnAdd.Click -= btnAdd_Click;
             btnAdd.Click += btnAdd_Click;
 
@@ -41,7 +42,6 @@ namespace SalesInventory.ui
             dgvCategories.CellClick += dgvCategories_CellClick;
         }
 
-        // Dati ay walang laman ang Status dropdown, kaya inayos ito dito
         private void ConfigureControls()
         {
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -49,6 +49,16 @@ namespace SalesInventory.ui
             cmbStatus.Items.Add("Active");
             cmbStatus.Items.Add("Inactive");
             cmbStatus.SelectedIndex = 0;
+
+            FormHelper.ShowStatus(this, cmbStatus, false);
+        }
+
+        private void ConfigureInputRules()
+        {
+            FormHelper.MakeMultiline(txtCategory);
+            FormHelper.MakeMultiline(txtDescription);
+
+            txtSearch.PlaceholderText = "Search by category name or description...";
         }
 
         private void LoadCategories()
@@ -56,7 +66,8 @@ namespace SalesInventory.ui
             try
             {
                 dgvCategories.DataSource = null;
-                dgvCategories.DataSource = categoryService.GetAllCategories();
+                dgvCategories.DataSource = categoryService.GetAllCategories()
+                    .Where(x => x.Status != "Archived").ToList();
                 dgvCategories.ClearSelection();
             }
             catch (Exception ex)
@@ -79,6 +90,8 @@ namespace SalesInventory.ui
             if (cmbStatus.Items.Count > 0)
                 cmbStatus.SelectedIndex = 0;
 
+            FormHelper.ShowStatus(this, cmbStatus, false);
+
             dgvCategories.ClearSelection();
         }
 
@@ -97,6 +110,8 @@ namespace SalesInventory.ui
 
             if (cmbStatus.Items.Contains(status))
                 cmbStatus.SelectedItem = status;
+
+            FormHelper.ShowStatus(this, cmbStatus, true);
         }
 
         private void dgvCategories_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -123,7 +138,7 @@ namespace SalesInventory.ui
                 {
                     CategoryName = txtCategory.Text.Trim(),
                     Description = txtDescription.Text.Trim(),
-                    Status = string.IsNullOrWhiteSpace(cmbStatus.Text) ? "Active" : cmbStatus.Text
+                    Status = "Active" 
                 };
 
                 categoryService.AddCategory(category);
@@ -218,8 +233,6 @@ namespace SalesInventory.ui
             }
         }
 
-        // DELETE = i-deactivate lang (hindi binubura) para hindi mag-error
-        // kapag may Products na gumagamit ng category.
         private void btnDelete_Click(object sender, EventArgs e)
         {
             try
@@ -236,18 +249,18 @@ namespace SalesInventory.ui
                 }
 
                 DialogResult result = MessageBox.Show(
-                    "Are you sure you want to deactivate this category?",
-                    "Confirm Deactivation",
+                    "Delete this category?\nIt will be moved to the Archive, where you can restore it later.",
+                    "Confirm Delete",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
 
                 if (result != DialogResult.Yes)
                     return;
 
-                categoryService.DeactivateCategory(selectedCategoryID);
+                archiveService.Archive(ArchiveType.Category, selectedCategoryID);
 
                 MessageBox.Show(
-                    "Category deactivated successfully.",
+                    "Category deleted and moved to the Archive.",
                     "Success",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -282,7 +295,8 @@ namespace SalesInventory.ui
                     return;
                 }
 
-                var results = categoryService.SearchCategories(keyword);
+                var results = categoryService.SearchCategories(keyword)
+                    .Where(x => x.Status != "Archived").ToList();
 
                 dgvCategories.DataSource = null;
                 dgvCategories.DataSource = results;
@@ -307,7 +321,7 @@ namespace SalesInventory.ui
             }
         }
 
-        
+    
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e) { }
         private void btnCategories_Click(object sender, EventArgs e) { }
         private void btnDashBoard_Click(object sender, EventArgs e) { }

@@ -169,7 +169,6 @@ namespace SalesInventory.Repository
             }
         }
 
-
         public List<Category> SearchCategories(string keyword)
         {
             List<Category> list = new List<Category>();

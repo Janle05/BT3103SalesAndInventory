@@ -1,6 +1,8 @@
 ﻿using Microsoft.Data.SqlClient;
 using SalesInventory.businesslogic;
 using SalesInventory.Database;
+using System;
+using System.Collections.Generic;
 
 namespace SalesInventory.Repository
 {
@@ -73,6 +75,7 @@ namespace SalesInventory.Repository
                         SaleID,
                         PaymentDate,
                         PaymentMethod,
+                        ISNULL(ReferenceNumber, '') AS ReferenceNumber,
                         AmountPaid,
                         ChangeAmount
                     FROM Payments
@@ -97,6 +100,7 @@ namespace SalesInventory.Repository
                                 SaleID = Convert.ToInt32(reader["SaleID"]),
                                 PaymentDate = Convert.ToDateTime(reader["PaymentDate"]),
                                 PaymentMethod = reader["PaymentMethod"]?.ToString() ?? "",
+                                ReferenceNumber = reader["ReferenceNumber"]?.ToString() ?? "",
                                 AmountPaid = Convert.ToDecimal(reader["AmountPaid"]),
                                 ChangeAmount = Convert.ToDecimal(reader["ChangeAmount"])
                             });

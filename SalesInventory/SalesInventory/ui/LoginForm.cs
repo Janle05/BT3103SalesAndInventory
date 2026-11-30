@@ -11,7 +11,55 @@ namespace SalesInventory
         {
             InitializeComponent();
             loginService = new LoginService();
+
+            SetupPasswordToggle();
         }
+        private Button? btnShowPassword;
+        private bool passwordVisible = false;
+
+        private void SetupPasswordToggle()
+        {
+            txtPassword.UseSystemPasswordChar = false;
+            txtPassword.PasswordChar = '\u25CF';   
+
+            btnShowPassword = new Button
+            {
+                Text = "\uE7B3",                              
+                Font = new Font("Segoe MDL2 Assets", 11f),
+                Dock = DockStyle.Right,
+                Width = 34,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.White,
+                ForeColor = Color.DimGray,
+                TabStop = false,
+                Cursor = Cursors.Hand
+            };
+
+            btnShowPassword.FlatAppearance.BorderSize = 0;
+            btnShowPassword.Click += btnShowPassword_Click;
+
+            txtPassword.Controls.Add(btnShowPassword);
+        }
+
+        private void btnShowPassword_Click(object? sender, EventArgs e)
+        {
+            SetPasswordVisible(!passwordVisible);
+            txtPassword.Focus();
+        }
+
+        private void SetPasswordVisible(bool visible)
+        {
+            passwordVisible = visible;
+
+            txtPassword.PasswordChar = visible ? '\0' : '\u25CF';
+
+            if (btnShowPassword != null)
+            {
+              
+                btnShowPassword.Text = visible ? "\uED1A" : "\uE7B3";
+            }
+        }
+
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
@@ -29,7 +77,6 @@ namespace SalesInventory
                     return;
                 }
 
-                // Itago kung sino ang naka-login (gagamitin sa Dashboard at Inventory)
                 Session.CurrentUser = user;
 
                 if (user.Role == "Admin")
@@ -64,6 +111,7 @@ namespace SalesInventory
         {
             txtUsername.Clear();
             txtPassword.Clear();
+            SetPasswordVisible(false);
             txtUsername.Focus();
         }
 

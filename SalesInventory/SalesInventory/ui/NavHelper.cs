@@ -1,6 +1,6 @@
 ﻿namespace SalesInventory.ui
 {
-   
+    
     public static class NavHelper
     {
         private static bool isSwitching = false;
@@ -8,13 +8,11 @@
         private static readonly string[] Pages =
         {
             "Dashboard", "Suppliers", "Categories", "Products", "Inventory",
-            "Payments", "Sales", "Reports", "Transactions", "Logout"
+            "Payments", "Sales", "Reports", "Archive", "Logout"
         };
 
-       
         public static void Wire(Form form, string currentPage)
         {
-           
             form.FormClosed += (s, e) =>
             {
                 if (!isSwitching)
@@ -22,6 +20,8 @@
                     Application.Exit();
                 }
             };
+
+            EnsureArchiveButton(form);
 
             foreach (Button btn in GetButtons(form))
             {
@@ -32,10 +32,7 @@
                     continue;
                 }
 
-                // Ang "Transactions" ay bubukas sa Sales Transactions form.
-                string target = text.Equals("Transactions", StringComparison.OrdinalIgnoreCase)
-                    ? "Sales"
-                    : text;
+                string target = text;
 
                 btn.Click += (s, e) =>
                 {
@@ -106,6 +103,7 @@
                 "Payments" => new AdminPayment(),
                 "Sales" => new AdminSales(),
                 "Reports" => new AdminReports(),
+                "Archive" => new AdminArchiveForm(),
                 _ => null
             };
 
@@ -125,6 +123,42 @@
             {
                 isSwitching = false;
             }
+        }
+
+        private static void EnsureArchiveButton(Form form)
+        {
+            Button? reports = GetButtons(form).FirstOrDefault(b => b.Text.Trim().Equals("Reports", StringComparison.OrdinalIgnoreCase));
+
+            if (reports == null || reports.Parent == null)
+                return;
+
+            if (GetButtons(form).Any(b => b.Text.Trim().Equals("Archive", StringComparison.OrdinalIgnoreCase)))
+                return;
+
+            Button? sales = GetButtons(form).FirstOrDefault(b => b.Text.Trim().Equals("Sales", StringComparison.OrdinalIgnoreCase));
+
+            int step = sales != null ? Math.Abs(reports.Top - sales.Top) : reports.Height;
+
+            Button archive = new Button
+            {
+                Text = "Archive",
+                Size = reports.Size,
+                Font = reports.Font,
+                ForeColor = reports.ForeColor,
+                BackColor = reports.BackColor,
+                FlatStyle = reports.FlatStyle,
+                TextAlign = reports.TextAlign,
+                Anchor = reports.Anchor,
+                Cursor = reports.Cursor,
+                UseVisualStyleBackColor = false,
+                Location = new Point(reports.Left, reports.Top + step)
+            };
+
+            archive.FlatAppearance.BorderColor = reports.FlatAppearance.BorderColor;
+            archive.FlatAppearance.BorderSize = reports.FlatAppearance.BorderSize;
+
+            reports.Parent.Controls.Add(archive);
+            archive.BringToFront();
         }
 
         private static IEnumerable<Button> GetButtons(Control parent)
