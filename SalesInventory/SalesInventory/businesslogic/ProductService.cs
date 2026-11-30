@@ -15,7 +15,6 @@ namespace SalesInventory.businesslogic
         {
             ValidateProduct(product);
 
-            // Ang Initial Stock na nilagay ay siyang unang Stock Quantity
             product.StockQuantity = product.InitialStock;
 
             repository.AddProduct(product);

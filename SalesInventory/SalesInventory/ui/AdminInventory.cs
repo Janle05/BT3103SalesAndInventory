@@ -19,8 +19,6 @@ namespace SalesInventory.ui
             NavHelper.Wire(this, "Inventory");
             GridHelper.Apply(dgvInventory);
 
-            // ISANG button na lang: UPDATE STOCK.
-            // Ang Stock In / Stock Out / Set Count ay pinipili na sa loob ng dialog.
             btnAdd.Text = "UPDATE STOCK";
             btnUpdate.Visible = false;
             btnDelete.Visible = false;
@@ -96,7 +94,6 @@ namespace SalesInventory.ui
             LoadInventory();
         }
 
-        // UPDATE STOCK: Stock In, Stock Out o Set Count
         private void btnUpdateStock_Click(object? sender, EventArgs e)
         {
             if (selectedProductID == 0)
@@ -146,8 +143,6 @@ namespace SalesInventory.ui
             }
         }
 
-        // WALA NANG LAMAN (NavHelper na ang gumagawa). HUWAG BURAHIN:
-        // baka naka-wire sa .Designer.cs.
         private void btnDashboard_Click(object sender, EventArgs e) { }
     }
 }

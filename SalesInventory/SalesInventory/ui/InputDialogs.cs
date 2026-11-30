@@ -1,7 +1,5 @@
 ﻿namespace SalesInventory.ui
 {
-    // Maliit na pop-up window na humihingi ng Quantity at Reason.
-    // Ginawa sa code para hindi ka na gumawa ng bagong form sa Designer.
     public static class InputDialogs
     {
         public static (bool Ok, int Quantity, string Reason) AskQuantity(
@@ -105,8 +103,6 @@
             }
         }
 
-        // ISANG dialog para sa Stock In, Stock Out at Set Count.
-        // Ang "Action" dropdown ang pumipili kung ano ang gagawin.
         public static (bool Ok, string Type, int Quantity, string Reason, DateTime Date) AskStockUpdate(
             string productName,
             int currentStock)
@@ -189,7 +185,6 @@
                     DialogResult = DialogResult.Cancel
                 };
 
-                // Nagbabago ang dialog depende sa napiling Action
                 EventHandler applyType = (s, e) =>
                 {
                     int index = cmbType.SelectedIndex;

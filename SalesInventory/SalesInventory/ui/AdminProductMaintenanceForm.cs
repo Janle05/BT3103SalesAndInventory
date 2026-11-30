@@ -66,8 +66,6 @@ namespace SalesInventory.ui
 
             numericUpDown1.TextAlign = HorizontalAlignment.Right;
 
-           
-
             numericUpDown1.Minimum = 0;
             numericUpDown2.Minimum = 0;
             numericUpDown3.Minimum = 0;

@@ -35,14 +35,12 @@ namespace SalesInventory.businesslogic
 
             bool isCash = paymentMethod.Trim().Equals("Cash", StringComparison.OrdinalIgnoreCase);
 
-            // Ang GCash (at iba pang non-cash) ay kailangang may reference number
             if (!isCash && string.IsNullOrWhiteSpace(referenceNumber))
                 throw new Exception("A reference number is required for " + paymentMethod.Trim() + " payments.");
 
             return repository.CreateSale(cashierID, lines, paymentMethod.Trim(), amountPaid, isCash ? null : referenceNumber);
         }
 
-        // Presyo kada unit para sa dami na ito (kasama ang bundle / bulk price)
         public decimal GetUnitPrice(int productID, int quantity)
         {
             return repository.GetUnitPrice(productID, quantity);

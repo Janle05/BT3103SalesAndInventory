@@ -23,7 +23,6 @@ namespace SalesInventory.ui
             ConfigureInputRules();
             LoadCategories();
 
-            // "-=" muna bago "+=" para hindi tumakbo ng dalawang beses
             btnAdd.Click -= btnAdd_Click;
             btnAdd.Click += btnAdd_Click;
 
@@ -43,7 +42,6 @@ namespace SalesInventory.ui
             dgvCategories.CellClick += dgvCategories_CellClick;
         }
 
-        // Dati ay walang laman ang Status dropdown, kaya inayos ito dito
         private void ConfigureControls()
         {
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -52,11 +50,9 @@ namespace SalesInventory.ui
             cmbStatus.Items.Add("Inactive");
             cmbStatus.SelectedIndex = 0;
 
-            // Bagong category = automatic na Active, kaya nakatago muna ang Status
             FormHelper.ShowStatus(this, cmbStatus, false);
         }
 
-        // Mga patakaran sa pag-type (galing sa instructor)
         private void ConfigureInputRules()
         {
             FormHelper.MakeMultiline(txtCategory);
@@ -70,7 +66,6 @@ namespace SalesInventory.ui
             try
             {
                 dgvCategories.DataSource = null;
-                // Hindi ipinapakita ang mga nasa Archive
                 dgvCategories.DataSource = categoryService.GetAllCategories()
                     .Where(x => x.Status != "Archived").ToList();
                 dgvCategories.ClearSelection();
@@ -116,7 +111,6 @@ namespace SalesInventory.ui
             if (cmbStatus.Items.Contains(status))
                 cmbStatus.SelectedItem = status;
 
-            // May napiling category, kaya pwede nang i-edit ang Status
             FormHelper.ShowStatus(this, cmbStatus, true);
         }
 
@@ -144,7 +138,7 @@ namespace SalesInventory.ui
                 {
                     CategoryName = txtCategory.Text.Trim(),
                     Description = txtDescription.Text.Trim(),
-                    Status = "Active" // laging Active ang bagong category
+                    Status = "Active" 
                 };
 
                 categoryService.AddCategory(category);
@@ -239,8 +233,6 @@ namespace SalesInventory.ui
             }
         }
 
-        // DELETE = i-deactivate lang (hindi binubura) para hindi mag-error
-        // kapag may Products na gumagamit ng category.
         private void btnDelete_Click(object sender, EventArgs e)
         {
             try

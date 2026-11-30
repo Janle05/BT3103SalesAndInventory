@@ -10,8 +10,7 @@ namespace SalesInventory.businesslogic
         {
             repository = new InventoryRepository();
         }
-
-        public List<InventoryItem> GetInventory(string keyword)
+       public List<InventoryItem> GetInventory(string keyword)
         {
             return repository.GetInventory((keyword ?? "").Trim());
         }

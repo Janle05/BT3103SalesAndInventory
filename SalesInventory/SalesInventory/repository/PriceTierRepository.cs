@@ -2,7 +2,6 @@
 using SalesInventory.businesslogic;
 using SalesInventory.Database;
 using System;
-using System.Collections.Generic;
 
 namespace SalesInventory.Repository
 {

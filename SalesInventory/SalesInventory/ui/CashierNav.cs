@@ -1,21 +1,18 @@
 ﻿namespace SalesInventory.ui
 {
-    // Ipinapatupad ng form na may order na hindi pa bayad, para tanungin muna
-    // ang cashier bago siya lumipat ng page.
+    
     public interface ICashierGuard
     {
         bool CanLeave();
     }
 
-    // Sidebar ng Cashier: New Sale, My Sales, Logout.
-    // Hinahanap ang mga button base sa TEXT nila (parang NavHelper ng Admin).
     public static class CashierNav
     {
         private static bool isSwitching = false;
 
         private static readonly string[] Pages = { "New Sale", "My Sales", "Logout" };
 
-        // Tawagin sa constructor:  CashierNav.Wire(this, "New Sale");
+       
         public static void Wire(Form form, string currentPage)
         {
             form.FormClosed += (s, e) =>

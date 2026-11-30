@@ -50,7 +50,6 @@ namespace SalesInventory.businesslogic
             repository.UpdateSupplier(supplier);
         }
 
-       
 
         public void DeactivateSupplier(int supplierID)
         {

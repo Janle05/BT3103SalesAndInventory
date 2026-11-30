@@ -1,9 +1,7 @@
 ﻿namespace SalesInventory.ui
 {
-    // Pare-parehong itsura at behavior ng lahat ng DataGridView.
     public static class GridHelper
     {
-        // Tawagin ISANG BESES sa constructor ng form.
         public static void Apply(DataGridView dgv)
         {
             dgv.ReadOnly = true;
@@ -22,7 +20,6 @@
             dgv.DefaultCellStyle.SelectionBackColor = Color.Navy;
         }
 
-        // Tawagin PAGKATAPOS i-set ang DataSource (para sa format ng pera at petsa).
         public static void FormatColumns(DataGridView dgv)
         {
             foreach (DataGridViewColumn col in dgv.Columns)

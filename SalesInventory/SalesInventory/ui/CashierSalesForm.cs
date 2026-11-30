@@ -18,11 +18,9 @@ namespace SalesInventory.ui
             lblWelcome.Text = "Hello, " + (Session.CurrentUser?.Username ?? "Cashier") + "!";
             lblRole.Text = Session.CurrentUser?.Role ?? "Cashier";
 
-            // Default: benta ngayong araw
             dtpStart.Value = DateTime.Today;
             dtpEnd.Value = DateTime.Today;
 
-            // "All Transactions": kapag naka-check, hindi na ginagamit ang Start at End Date
             FormHelper.LinkAllCheckBox(chkAllTransactions, dtpStart, dtpEnd);
 
             btnSearch.Click += btnSearch_Click;

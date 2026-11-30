@@ -2,19 +2,11 @@
 
 namespace SalesInventory.ui
 {
-    // ARCHIVE FORM (bersyong gawa sa Designer)
-    // Dito makikita ang mga "na-delete" na Product, Supplier at Category.
-    //   RESTORE            = ibabalik sa listahan (Status = Active)
-    //   DELETE PERMANENTLY = tuluyang buburahin sa database (kung hindi na ginagamit)
-    //
-    // Mga control na kailangang nasa Designer (eksaktong Name):
-    //   cmbType, txtSearch, btnSearch, btnClear, dgvArchive, lblCount,
-    //   btnRestore, btnDeletePermanently
+   
     public partial class AdminArchiveForm : Form
     {
         private readonly ArchiveService archiveService = new ArchiveService();
 
-        // Buong listahan ng napiling uri (para sa search)
         private List<ArchivedItem> archivedList = new List<ArchivedItem>();
 
         public AdminArchiveForm()
@@ -26,7 +18,6 @@ namespace SalesInventory.ui
 
             ConfigureControls();
 
-            // "-=" muna bago "+=" para hindi tumakbo ng dalawang beses
             cmbType.SelectedIndexChanged -= cmbType_SelectedIndexChanged;
             cmbType.SelectedIndexChanged += cmbType_SelectedIndexChanged;
 
@@ -45,9 +36,6 @@ namespace SalesInventory.ui
             LoadArchive();
         }
 
-        // ------------------------------------------------------------------
-        // AYOS NG MGA CONTROL
-        // ------------------------------------------------------------------
         private void ConfigureControls()
         {
             cmbType.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -60,7 +48,6 @@ namespace SalesInventory.ui
             txtSearch.PlaceholderText = "Search by name or details...";
         }
 
-        // Alin ang napili sa "Show:" dropdown
         private ArchiveType SelectedType
         {
             get
@@ -71,9 +58,6 @@ namespace SalesInventory.ui
             }
         }
 
-        // ------------------------------------------------------------------
-        // PAG-LOAD NG DATA
-        // ------------------------------------------------------------------
         private void LoadArchive()
         {
             try
@@ -93,7 +77,6 @@ namespace SalesInventory.ui
             dgvArchive.DataSource = null;
             dgvArchive.DataSource = list;
 
-            // Mas maliit ang ID column, at nagbabago ang pangalan ng "Details" depende sa uri
             if (dgvArchive.Columns["Id"] != null)
                 dgvArchive.Columns["Id"]!.FillWeight = 25;
 
@@ -112,9 +95,6 @@ namespace SalesInventory.ui
             lblCount.Text = "Archived " + cmbType.Text.ToLower() + ": " + list.Count;
         }
 
-        // ------------------------------------------------------------------
-        // MGA EVENT
-        // ------------------------------------------------------------------
         private void cmbType_SelectedIndexChanged(object? sender, EventArgs e)
         {
             txtSearch.Clear();

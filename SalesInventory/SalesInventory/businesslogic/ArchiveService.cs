@@ -10,7 +10,6 @@ namespace SalesInventory.businesslogic
         {
             repository = new ArchiveRepository();
         }
-
         public List<ArchivedItem> GetArchived(ArchiveType type)
         {
             return repository.GetArchived(type);

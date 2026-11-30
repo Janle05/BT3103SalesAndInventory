@@ -15,11 +15,9 @@ namespace SalesInventory.ui
             NavHelper.Wire(this, "Sales");
             GridHelper.Apply(dgvSales);
 
-            // Default: huling 30 araw hanggang ngayon
             dtpStart.Value = DateTime.Today.AddDays(-30);
             dtpEnd.Value = DateTime.Today;
 
-            // "All Transactions": kapag naka-check, hindi na ginagamit ang Start at End Date
             FormHelper.LinkAllCheckBox(chkAllTransactions, dtpStart, dtpEnd);
 
             btnSearch.Click -= btnSearch_Click;
@@ -69,7 +67,6 @@ namespace SalesInventory.ui
             LoadSales(true);
         }
 
-        // VIEW RECEIPT: buksan ang resibo ng napiling transaction
         private void btnViewReceipt_Click(object? sender, EventArgs e)
         {
             if (dgvSales.SelectedRows.Count == 0 ||

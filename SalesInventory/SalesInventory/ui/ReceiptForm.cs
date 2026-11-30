@@ -7,7 +7,7 @@ namespace SalesInventory.ui
     {
         private readonly string receiptText;
 
-        public ReceiptForm(int saleID)
+       public ReceiptForm(int saleID)
         {
             InitializeComponent();
 

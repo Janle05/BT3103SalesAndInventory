@@ -16,7 +16,6 @@ namespace SalesInventory.Repository
             db = new DatabaseConnection();
         }
 
-        // Listahan ng products at stock nila (Active lang)
         public List<InventoryItem> GetInventory(string keyword)
         {
             List<InventoryItem> list = new List<InventoryItem>();
@@ -73,7 +72,6 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // Dagdag (positive) o bawas (negative) sa stock + history
         public void ChangeStock(int productID, int change, string movementType, string reason, int userID, DateTime? movementDate = null)
         {
             using (SqlConnection con = db.GetConnection())
@@ -117,7 +115,6 @@ namespace SalesInventory.Repository
             }
         }
 
-        // Itakda ang eksaktong bilang ng stock (physical count)
         public void SetStock(int productID, int newQuantity, string reason, int userID)
         {
             using (SqlConnection con = db.GetConnection())
@@ -200,7 +197,6 @@ namespace SalesInventory.Repository
                 cmd.Parameters.AddWithValue("@Reason", reason);
                 cmd.Parameters.AddWithValue("@UserID", userID > 0 ? (object)userID : DBNull.Value);
 
-                // Ang petsa ng pagdating (may oras ngayon para tama ang pagkakasunod-sunod)
                 SqlParameter dateParam = cmd.Parameters.Add("@MovementDate", SqlDbType.DateTime);
                 dateParam.Value = movementDate.HasValue
                     ? (object)movementDate.Value.Date.Add(DateTime.Now.TimeOfDay)

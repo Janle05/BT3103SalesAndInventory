@@ -8,7 +8,6 @@ namespace SalesInventory.ui
     {
         private readonly CashierService cashierService;
 
-        // Ang laman ng "Current Order" na grid
         private readonly BindingList<OrderLine> order = new BindingList<OrderLine>();
 
         private bool isLoadingCategories = false;
@@ -56,9 +55,6 @@ namespace SalesInventory.ui
             btnCheckout.Click += btnCheckout_Click;
         }
 
-        // ------------------------------------------------------------------
-        // PAG-LOAD NG DATA
-        // ------------------------------------------------------------------
         private void LoadCategories()
         {
             isLoadingCategories = true;
@@ -118,9 +114,6 @@ namespace SalesInventory.ui
             }
         }
 
-        // ------------------------------------------------------------------
-        // SEARCH AT CATEGORY
-        // ------------------------------------------------------------------
         private void btnSearch_Click(object? sender, EventArgs e)
         {
             LoadProducts();
@@ -143,9 +136,6 @@ namespace SalesInventory.ui
             LoadProducts();
         }
 
-        // ------------------------------------------------------------------
-        // CURRENT ORDER
-        // ------------------------------------------------------------------
         private void dgvProducts_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -194,7 +184,6 @@ namespace SalesInventory.ui
                 return;
             }
 
-            // Bundle / bulk price: ang presyo kada unit ay depende sa KABUUANG dami ng product sa order
             int newTotalQuantity = alreadyInOrder + quantity;
             decimal unitPrice = cashierService.GetUnitPrice(product.ProductID, newTotalQuantity);
 
@@ -295,9 +284,6 @@ namespace SalesInventory.ui
             lblTotal.Text = "₱ " + GetTotal().ToString("N2");
         }
 
-        // ------------------------------------------------------------------
-        // CHECKOUT
-        // ------------------------------------------------------------------
         private void btnCheckout_Click(object? sender, EventArgs e)
         {
             if (order.Count == 0)
@@ -333,7 +319,6 @@ namespace SalesInventory.ui
                     UpdateTotals();
                     LoadProducts();
 
-                    // Tapos na ang sale. Kung hindi mabuksan ang resibo, saved pa rin ang sale.
                     try
                     {
                         using (ReceiptForm receipt = new ReceiptForm(saleID))
@@ -360,12 +345,10 @@ namespace SalesInventory.ui
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
 
-                // Baka nagbago ang stock, kaya i-refresh ang listahan
                 LoadProducts();
             }
         }
 
-        // Tinatawag ng CashierNav bago lumipat ng page
         public bool CanLeave()
         {
             if (order.Count == 0)

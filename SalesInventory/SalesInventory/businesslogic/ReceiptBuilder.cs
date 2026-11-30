@@ -35,7 +35,6 @@ namespace SalesInventory.businesslogic
 
             sb.AppendLine(new string('-', Width));
 
-            // VAT: Total = VATable Sales + VAT
             decimal vatableSales = Math.Round(r.TotalAmount / (1 + VatRate), 2);
             decimal vat = r.TotalAmount - vatableSales;
 

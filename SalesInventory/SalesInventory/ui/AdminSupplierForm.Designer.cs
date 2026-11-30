@@ -287,7 +287,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Times New Roman", 15F);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(1549, 323);
+            label5.Location = new Point(1500, 325);
             label5.Name = "label5";
             label5.Size = new Size(87, 34);
             label5.TabIndex = 43;
@@ -297,9 +297,9 @@
             // 
             cmbStatus.Font = new Font("Times New Roman", 9F);
             cmbStatus.FormattingEnabled = true;
-            cmbStatus.Location = new Point(1549, 360);
+            cmbStatus.Location = new Point(1500, 363);
             cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(300, 28);
+            cmbStatus.Size = new Size(385, 28);
             cmbStatus.TabIndex = 42;
             // 
             // label6

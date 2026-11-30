@@ -34,9 +34,6 @@ namespace SalesInventory.ui
             lblWelcome.Text = "Hello, " + username + "!";
             lblRole.Text = role;
         }
-
-        
-
         private void LoadLowStock()
         {
             try

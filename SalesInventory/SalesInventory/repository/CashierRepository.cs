@@ -15,8 +15,7 @@ namespace SalesInventory.Repository
             db = new DatabaseConnection();
         }
 
-        // Mga product na pwedeng ibenta (Active at may stock)
-        // categoryID = 0 ay ibig sabihin lahat ng category
+      
         public List<ProductForSale> GetProductsForSale(string keyword, int categoryID)
         {
             List<ProductForSale> list = new List<ProductForSale>();
@@ -71,8 +70,6 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // CHECKOUT: lahat ay nasa isang transaction.
-        // Kapag may isang pumalya (halimbawa kulang ang stock), walang masasave kahit isa.
         public int CreateSale(int cashierID, List<OrderLine> lines, string paymentMethod, decimal amountPaid, string? referenceNumber = null)
         {
             using (SqlConnection con = db.GetConnection())
@@ -83,7 +80,6 @@ namespace SalesInventory.Repository
                 {
                     try
                     {
-                        // 1) Gumawa ng Sale (ia-update ang total sa dulo)
                         int saleID;
 
                         string insertSale = @"
@@ -99,8 +95,7 @@ namespace SalesInventory.Repository
 
                         decimal total = 0;
 
-                        // 2) Para sa bawat item: bawasan ang stock, kunin ang presyo mula sa database,
-                        //    itala ang SaleItem at StockMovement
+                        
                         foreach (OrderLine line in lines)
                         {
                             decimal unitPrice;
@@ -130,7 +125,6 @@ namespace SalesInventory.Repository
                                 unitPrice = Convert.ToDecimal(result);
                             }
 
-                            // Bundle / bulk price: kung umabot sa MinQuantity, gamitin ang mas mababang presyo
                             unitPrice = GetTierPrice(con, tran, line.ProductID, line.Quantity, unitPrice);
 
                             decimal lineTotal = unitPrice * line.Quantity;
@@ -164,7 +158,6 @@ namespace SalesInventory.Repository
                             }
                         }
 
-                        // 3) Payment. Ang non-cash (halimbawa GCash) ay eksaktong halaga lang.
                         bool isCash = paymentMethod.Equals("Cash", StringComparison.OrdinalIgnoreCase);
 
                         if (!isCash)
@@ -215,7 +208,6 @@ namespace SalesInventory.Repository
             }
         }
 
-        // Presyo kada unit para sa isang dami (para sa Current Order ng Cashier)
         public decimal GetUnitPrice(int productID, int quantity)
         {
             using (SqlConnection con = db.GetConnection())
@@ -243,7 +235,6 @@ namespace SalesInventory.Repository
             }
         }
 
-        // Hinahanap ang pinakamataas na MinQuantity na naaabot ng binili
         private static decimal GetTierPrice(SqlConnection con, SqlTransaction? tran, int productID, int quantity, decimal basePrice)
         {
             string query = @"
@@ -264,7 +255,6 @@ namespace SalesInventory.Repository
                 {
                     decimal tierPrice = Convert.ToDecimal(result);
 
-                    // Hindi kailanman tataas sa regular na presyo
                     return tierPrice < basePrice ? tierPrice : basePrice;
                 }
             }
@@ -272,7 +262,6 @@ namespace SalesInventory.Repository
             return basePrice;
         }
 
-        // Datos para sa resibo
         public ReceiptData GetReceipt(int saleID)
         {
             ReceiptData receipt = new ReceiptData();
@@ -352,7 +341,6 @@ namespace SalesInventory.Repository
             return receipt;
         }
 
-        // Mga benta ng isang cashier sa pagitan ng dalawang petsa
         public List<CashierSaleRecord> GetSalesByCashier(int cashierID, DateTime from, DateTime to)
         {
             List<CashierSaleRecord> list = new List<CashierSaleRecord>();

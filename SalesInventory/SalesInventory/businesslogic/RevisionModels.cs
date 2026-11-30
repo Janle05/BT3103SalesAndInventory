@@ -2,7 +2,6 @@
 
 namespace SalesInventory.businesslogic
 {
-    // Anong klase ng record ang nasa Archive
     public enum ArchiveType
     {
         Product,
@@ -10,7 +9,6 @@ namespace SalesInventory.businesslogic
         Category
     }
 
-    // Isang row sa Archive form
     public class ArchivedItem
     {
         [DisplayName("ID")]
@@ -23,7 +21,6 @@ namespace SalesInventory.businesslogic
         public string Details { get; set; } = "";
     }
 
-    // Presyo kada unit kapag umabot sa MinQuantity (bundle / bulk price)
     public class PriceTier
     {
         [Browsable(false)]

@@ -179,8 +179,7 @@ namespace SalesInventory.Repository
                 }
             }
         }
-
-        public void DeactivateSupplier(int supplierID)
+       public void DeactivateSupplier(int supplierID)
         {
             using (SqlConnection con = db.GetConnection())
             {

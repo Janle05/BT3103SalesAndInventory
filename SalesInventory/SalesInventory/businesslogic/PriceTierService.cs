@@ -10,7 +10,6 @@ namespace SalesInventory.businesslogic
         {
             repository = new PriceTierRepository();
         }
-
         public List<PriceTier> GetTiers(int productID)
         {
             return repository.GetTiers(productID);

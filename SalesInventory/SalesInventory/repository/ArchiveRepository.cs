@@ -64,13 +64,11 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // DELETE button: ilipat sa Archive
         public void Archive(ArchiveType type, int id)
         {
             SetStatus(type, id, "Archived");
         }
 
-        // RESTORE: ibalik sa Active
         public void Restore(ArchiveType type, int id)
         {
             SetStatus(type, id, "Active");

@@ -34,7 +34,6 @@ namespace SalesInventory.businesslogic
             ValidateRange(from, to);
             return repository.GetSummary(from, to);
         }
-
         private void ValidateRange(DateTime from, DateTime to)
         {
             if (from.Date > to.Date)

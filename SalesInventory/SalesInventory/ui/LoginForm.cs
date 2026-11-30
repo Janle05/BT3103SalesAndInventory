@@ -14,7 +14,6 @@ namespace SalesInventory
 
             SetupPasswordToggle();
         }
-
         private Button? btnShowPassword;
         private bool passwordVisible = false;
 

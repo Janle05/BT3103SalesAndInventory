@@ -2,11 +2,7 @@
 
 namespace SalesInventory.ui
 {
-    // Bintana ng bundle / bulk price ng isang product. Gawa sa code kaya hindi mo na ito idi-design.
-    //   Halimbawa: Coke 1.5L regular 65.00.  6 pataas = 60.00 kada isa.  12 pataas = 55.00 kada isa.
-    //
-    // Ang ayos ay gumagamit ng TableLayoutPanel at FlowLayoutPanel na kusang nag-a-adjust,
-    // kaya hindi nagpapatong o napuputol ang text kahit 125% o 150% ang display scaling.
+    
     public class PriceTiersDialog : Form
     {
         private readonly PriceTierService service = new PriceTierService();
@@ -24,9 +20,8 @@ namespace SalesInventory.ui
             this.productID = productID;
             this.regularPrice = regularPrice;
 
-            // ---------- Form ----------
             Text = "Bundle / Bulk Prices";
-            AutoScaleMode = AutoScaleMode.Dpi;              // lumalaki nang tama sa 125% / 150%
+            AutoScaleMode = AutoScaleMode.Dpi;              
             AutoScaleDimensions = new SizeF(96F, 96F);
             Font = new Font("Segoe UI", 10F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -37,7 +32,6 @@ namespace SalesInventory.ui
             ClientSize = new Size(620, 520);
             BackColor = Color.LightBlue;
 
-            // ---------- Buong ayos: isang column, 6 na row ----------
             TableLayoutPanel layout = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -46,26 +40,24 @@ namespace SalesInventory.ui
                 Padding = new Padding(15)
             };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          // 0 pangalan + presyo
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          // 1 paliwanag
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          // 2 input
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          // 3 mga button
-            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));     // 4 table (kukunin ang natitirang espasyo)
-            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          // 5 CLOSE
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));     
+            layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));          
 
-            // Row 0: pangalan at regular na presyo
+            
             lblInfo.AutoSize = true;
             lblInfo.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblInfo.Text = productName + Environment.NewLine +
                            "Regular price: ₱ " + regularPrice.ToString("N2") + " per unit";
             lblInfo.Margin = new Padding(0, 0, 0, 6);
 
-            // Row 1: paliwanag (bumabalot sa susunod na linya)
             lblHelp.AutoSize = true;
             lblHelp.Text = "When the customer buys at least the minimum quantity, every unit uses the lower price.";
             lblHelp.Margin = new Padding(0, 0, 0, 10);
 
-            // Row 2: Buy at least ... Price per unit ...
             FlowLayoutPanel inputRow = new FlowLayoutPanel
             {
                 AutoSize = true,
@@ -97,7 +89,6 @@ namespace SalesInventory.ui
             inputRow.Controls.Add(lblPrice);
             inputRow.Controls.Add(numPrice);
 
-            // Row 3: ADD / UPDATE at REMOVE
             FlowLayoutPanel buttonRow = new FlowLayoutPanel
             {
                 AutoSize = true,
@@ -112,12 +103,10 @@ namespace SalesInventory.ui
             buttonRow.Controls.Add(btnSave);
             buttonRow.Controls.Add(btnRemove);
 
-            // Row 4: table ng mga tier
             dgvTiers.Dock = DockStyle.Fill;
             dgvTiers.Margin = new Padding(0, 0, 0, 10);
             GridHelper.Apply(dgvTiers);
 
-            // Row 5: CLOSE sa kanan
             FlowLayoutPanel closeRow = new FlowLayoutPanel
             {
                 AutoSize = true,
@@ -175,7 +164,6 @@ namespace SalesInventory.ui
             return button;
         }
 
-        // Itinatakda ang pinakamalapad na pwede ng label, para bumalot ito imbes na lumampas
         private void FitLabels(TableLayoutPanel layout)
         {
             int width = layout.ClientSize.Width - layout.Padding.Horizontal;

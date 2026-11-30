@@ -15,7 +15,6 @@ namespace SalesInventory.Repository
             db = new DatabaseConnection();
         }
 
-        // Lahat ng sales sa pagitan ng dalawang petsa (kasama ang buong araw ng "to")
         public List<SaleRecord> GetSales(DateTime from, DateTime to)
         {
             List<SaleRecord> list = new List<SaleRecord>();
@@ -113,7 +112,6 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // Report: ilan ang naibenta at magkano ang kinita kada product
         public List<ProductSalesRow> GetProductSales(DateTime from, DateTime to)
         {
             List<ProductSalesRow> list = new List<ProductSalesRow>();
@@ -158,7 +156,6 @@ namespace SalesInventory.Repository
             return list;
         }
 
-        // Report: Total Sales at Total Transaction
         public SalesSummary GetSummary(DateTime from, DateTime to)
         {
             SalesSummary summary = new SalesSummary();

@@ -80,13 +80,11 @@
 
                 if (!isCash)
                 {
-                    // GCash: eksaktong halaga lang
                     numAmountReceived.Value = Math.Min(totalAmount, numAmountReceived.Maximum);
                 }
 
                 numAmountReceived.Enabled = isCash;
 
-                // Reference No. ay para sa GCash lang
                 lblReference.Visible = !isCash;
                 txtReference.Visible = !isCash;
 

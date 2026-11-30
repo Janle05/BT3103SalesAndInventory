@@ -20,12 +20,10 @@ namespace SalesInventory.businesslogic
         [DisplayName("Stock")]
         public int StockQuantity { get; set; }
 
-        // Halimbawa "6+ @ 60.00" kapag may bundle price ang product
         [DisplayName("Bulk Price")]
         public string BulkPrice { get; set; } = "";
     }
 
-    // Isang linya sa Current Order (kanang grid)
     public class OrderLine
     {
         [Browsable(false)]

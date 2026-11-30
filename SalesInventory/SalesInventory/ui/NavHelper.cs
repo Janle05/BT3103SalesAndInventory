@@ -11,10 +11,8 @@
             "Payments", "Sales", "Reports", "Archive", "Logout"
         };
 
-        // Tawagin sa constructor ng bawat admin form:  NavHelper.Wire(this, "Suppliers");
         public static void Wire(Form form, string currentPage)
         {
-            // Kapag isinara ang form gamit ang X (hindi paglipat), lalabas na ang buong program.
             form.FormClosed += (s, e) =>
             {
                 if (!isSwitching)
@@ -23,7 +21,6 @@
                 }
             };
 
-            // Idagdag ang "Archive" button sa sidebar kung wala pa (hindi mo na kailangang gumuhit)
             EnsureArchiveButton(form);
 
             foreach (Button btn in GetButtons(form))
@@ -128,7 +125,6 @@
             }
         }
 
-        // Ginagawa nitong kopya ng "Reports" button at inilalagay sa ilalim nito.
         private static void EnsureArchiveButton(Form form)
         {
             Button? reports = GetButtons(form).FirstOrDefault(b => b.Text.Trim().Equals("Reports", StringComparison.OrdinalIgnoreCase));
@@ -141,7 +137,6 @@
 
             Button? sales = GetButtons(form).FirstOrDefault(b => b.Text.Trim().Equals("Sales", StringComparison.OrdinalIgnoreCase));
 
-            // Ang pagitan ng magkasunod na button sa sidebar
             int step = sales != null ? Math.Abs(reports.Top - sales.Top) : reports.Height;
 
             Button archive = new Button

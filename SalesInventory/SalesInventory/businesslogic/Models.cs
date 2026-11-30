@@ -53,7 +53,6 @@ namespace SalesInventory.businesslogic
         public string LastReceived { get; set; } = "";
     }
 
-    // Laman ng Sales Transactions grid
     public class SaleRecord
     {
         [DisplayName("Sale ID")]
